@@ -1,6 +1,7 @@
 # Local and Macroscopic Digital Phases on Irreducible Polynomials and the Möbius Function Across All Finite Fields
 
 [![Verify Lean 4 & Python Certificates](https://github.com/l-tinuviel/digital-primes-fq/actions/workflows/verify.yml/badge.svg)](https://github.com/l-tinuviel/digital-primes-fq/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24847643.svg)](https://doi.org/10.5281/zenodo.24847643)
 
 **Machine-checked Lean 4 core (30 theorems, zero `sorry`, zero external dependencies) + LaTeX research draft + zero-dependency Python 3 verification suite.**
 
