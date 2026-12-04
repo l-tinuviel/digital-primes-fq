@@ -1,0 +1,23 @@
+{
+  "upload_type": "software",
+  "title": "Digital Phases of Prime Polynomials over F_q[T]: Zero-Sorry Lean 4 Formalization (30 Theorems), AI-Assisted Research Draft, and Verification Suite",
+  "description": "Standalone zero-sorry Lean 4.36.0 formalization (30 universally quantified theorems, zero external dependencies, audited against standard Lean axioms), standalone Python 3 verification suite, and AI-assisted LaTeX/PDF research manuscript studying digital phases of irreducible polynomials over F_q[T]: exact binary sum-of-digits identity, carry-free Fourier diagonalization, Rudin-Shapiro / Golay-Shapiro / Thue-Morse cancellation, and sharp obstructions. Disclosure: orchestrated by l-tinuviel (independent contributor); proofs, Lean 4 formalization, Python checks, and manuscript drafting were produced with LLM agents. All 30 Lean 4 theorems are unconditionally machine-verified; the surrounding analytic arguments invite human specialist review.",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "l-tinuviel",
+      "affiliation": "Independent Contributor (Workflow Orchestrator; AI-assisted mathematical draft)"
+    }
+  ],
+  "keywords": [
+    "finite fields",
+    "irreducible polynomials",
+    "digital phases",
+    "Rudin-Shapiro",
+    "Thue-Morse",
+    "analytic number theory",
+    "Lean 4",
+    "formal verification",
+    "AI-assisted mathematics"
+  ]
+}
