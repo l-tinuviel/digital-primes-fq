@@ -1,0 +1,6 @@
+name = "digital_primes"
+version = "0.1.0"
+defaultTargets = ["DigitalPrimes"]
+
+[[lean_lib]]
+name = "DigitalPrimes"

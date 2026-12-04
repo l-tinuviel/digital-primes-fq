@@ -51,7 +51,7 @@
 \title[Local and Macroscopic Digital Phases on Irreducibles]{Local and Macroscopic Digital Phases on Irreducible Polynomials and the M\"obius Function Across All Finite Fields}
 
 \author{l-tinuviel}
-\address{Independent Researcher (update legal name, affiliation, and email prior to arXiv submission)}
+\address{Workflow Orchestrator / Independent Contributor (AI-assisted mathematical draft; see Disclosure in Section~\ref{sec:obstructions})}
 \email{3161661537@qq.com}
 
 \subjclass[2020]{Primary 11T06, 11T55; Secondary 11A63, 11L07, 11N37}
@@ -1083,8 +1083,19 @@ whose determinant is $-54 \ne 0$. Hence no nonzero $vv^*$ achieves equality. By 
 
 Because the lower bound in~\eqref{eq:l1-obstruction} grows faster than $2^{N/4}$ (and $\|e(H/3)\|_{\mathcal{A}} = ((1+\sqrt{3})/2)^N$ likewise has base $> 2^{1/4}$), combining Porritt's $O(2^{3N/4})$ prime Fourier error with the triangle inequality cannot prove Corollary~\ref{cor:single-word} for binary $H \bmod 3$ or $K_{11} \bmod 3$; this is why the four-corner differencing of Proposition~\ref{prop:type2-local} is essential. Likewise, in Section~\ref{sec:quad}, the rank lower bound $q^{-\frac{1}{2}\rank} \ge q^{-A/2}$ at $A = B = N/2$ shows that any termwise rank-majorant Type II estimate (bounding each inner Gauss sum solely by its rank $q^{-\frac{1}{2}\rank}$) cannot exceed the saving $A/4 = N/8$ of Theorem~\ref{thm:quad-78}.
 
-\subsection*{Reproducible verification suite}
-An accompanying standalone Python script \texttt{verify\_paper\_D.py} (using only the Python standard library) verifies every finite identity, matrix rank, determinant, and numerical certificate used in this paper, including:
+\subsection*{Machine-checked Lean~4 formalization and reproducible verification suite}
+To separate machine-checked algebraic/combinatorial facts from the analytic arguments in this draft, this repository provides two independent zero-dependency verification layers:
+\begin{enumerate}[label=\textup{(\Roman*)}]
+  \item \textbf{Zero-\texttt{sorry} Lean~4 library (\texttt{lean/DigitalPrimes}, Lean~4.36.0, no external dependencies):} 30~universally quantified theorems and exact certificates checked by the Lean~4 kernel (\texttt{lake build} and \texttt{lake env lean AxiomCheck.lean}, using only standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), covering:
+  \begin{itemize}[leftmargin=1.8em]
+    \item \texttt{BulkDichotomy.lean}: the complete $2W+1$-site bulk additivity dichotomy (Lemma~\ref{lem:witness} / Theorem~\ref{thm:grand-slam}\textup{(a)}), additive bulk factorization $P^\circ(x)=L(\sum x_i)$ (Theorem~\ref{thm:grand-slam}\textup{(b)}), the full subword nonadditivity classification across all words and the exact binary single-bit resonance (Corollary~\ref{cor:single-word}), and the telescoping coboundary $K_{01}-K_{10}=a_{N-1}-a_0$;
+    \item \texttt{FourCorner.lean}: the coefficient-wise four-corner bilinear product identity, exact high-block truncation~\eqref{eq:high-block}, and complete affine-additive twist cancellation over arbitrary commutative rings (Proposition~\ref{prop:type2-local});
+    \item \texttt{PermutationFilter.lean}: the exceedance and spread-$\ge 2$ lemmas for all nonidentity $\pi \in S_k$, common-translation annihilation by $L_{ij}-1$, the uniform degree bound $A+B-2$, fixed-band support separation $W+4>W$, and the exact integer recurrence of Lemma~\ref{lem:tri-bias} (Theorem~\ref{thm:macro});
+    \item \texttt{QuadraticAndMissing.lean}: characteristic-$2$ alternating Toeplitz polarization (Lemma~\ref{lem:gauss-toeplitz}), the universal Selberg-style squared truncated digit majorant $K(F)^2 \ge Z^2\ind_{A^N}(F)$ and centering/second-moment identities (Proposition~\ref{prop:squared-majorant}), the sharp integer threshold $19^{7\cdot 19}<18^{8\cdot 17}$ (Theorem~\ref{thm:missing}\textup{(a)}), and the $4\times 4$ determinant $\det=-54\ne 0$ (Proposition~\ref{prop:l1-obstruction});
+    \item \texttt{CrossCharAndVaughan.lean}: the exact polynomial Vaughan and M\"obius identities in any Dirichlet convolution ring and the $\Lambda$ Type~II bound (Lemma~\ref{lem:vaughan}), plus the exact cross-characteristic reciprocal-polynomial convolution shift identity (Lemma~\ref{lem:cross-char}).
+  \end{itemize}
+  \item \textbf{Standalone Python~3 verification suite (\texttt{verify\_paper\_D.py}, standard library only):} verifies all finite numerical identities, matrix ranks, determinants, and certificates cited in this manuscript, including:
+\end{enumerate}
 \begin{enumerate}[label=(\arabic*)]
   \item Transfer-matrix unitarity~\eqref{eq:unitarity} and multi-step contraction~\eqref{eq:contraction} for binary ``$111$'' $\bmod 3$ (confirming single-step row-sum norm $= 1$ and exact $5$-step maximum squared entry $43/1024$), ternary ``$21$'' $\bmod 2$ (exact $3$-step value $49/729$), and ternary ``$0$'' $\bmod 2, 3$;
   \item The $2W+1$-site witness~\eqref{eq:witness} on all $14$ binary words of lengths $1,2,3$ and all $12$ ternary words of lengths $1,2$, plus the coboundary $K_{01}-K_{10} = a_{N-1}-a_0$;
@@ -1093,6 +1104,9 @@ An accompanying standalone Python script \texttt{verify\_paper\_D.py} (using onl
   \item Multi-span polynomial-product permutation filters $\prod_{i<j}(L_{ij}-1)$ and lower-triangular rank moments over $\Ft$ and $\F_3$;
   \item The missing-digit squared-majorant integer threshold~\eqref{eq:q19-test} ($q \ge 19$), finite exactness of $P = (K_m/Z_m)^2$, the cross-characteristic dilation histograms over $\Ft$ and $\F_4$, and the determinant $-54$ in Proposition~\ref{prop:l1-obstruction}.
 \end{enumerate}
+
+\subsection*{AI-assistance and authorship disclosure}
+This manuscript is shared openly as an AI-assisted mathematical research draft. The research direction, problem selection, iterative steering, and verification pipeline were orchestrated by the repository maintainer (\texttt{l-tinuviel}, outside professional academic mathematics), while the mathematical proof derivations, adversarial referee auditing, LaTeX drafting, and Lean~4 / Python verification code were generated with large-language-model agents. All 30~algebraic, combinatorial, and certificate theorems listed in~\textup{(I)} above are unconditionally machine-verified by the Lean~4 kernel with zero \texttt{sorry} and zero custom axioms; the surrounding analytic number theory arguments (character-sum estimates, Vaughan-type decompositions, Hayes $L$-function inputs, and asymptotic transfers) have undergone automated referee auditing but have \emph{not} yet been line-by-line verified by a human specialist. Independent review, critique, and further Lean~4 formalization by number theorists are warmly welcomed.
 
 %======================================================================
 \begin{thebibliography}{99}

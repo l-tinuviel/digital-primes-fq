@@ -1,3 +1,6 @@
+# Lean / Lake build artifacts
+lean/.lake/
+
 # LaTeX build artifacts
 *.aux
 *.bbl
