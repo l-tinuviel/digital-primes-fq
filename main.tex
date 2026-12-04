@@ -1,0 +1,1173 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Ft}{\mathbb{F}_2}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\MN}{\mathcal{M}_N}
+\newcommand{\IN}{\mathcal{I}_N}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\arank}{\operatorname{arank}}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\Frob}{\mathrm{F}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ent}{\mathcal{H}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\add}{\mathrm{add}}
+
+\title[Local and Macroscopic Digital Phases on Irreducibles]{Local and Macroscopic Digital Phases on Irreducible Polynomials and the M\"obius Function Across All Finite Fields}
+
+\author{l-tinuviel}
+\address{Independent Researcher (update legal name, affiliation, and email prior to arXiv submission)}
+\email{3161661537@qq.com}
+
+\subjclass[2020]{Primary 11T06, 11T55; Secondary 11A63, 11L07, 11N37}
+\keywords{Irreducible polynomials over finite fields, M\"obius function, Rudin--Shapiro function, digital patterns, missing digits, analytic rank, Vaughan's identity}
+
+\begin{document}
+
+\begin{abstract}
+We study correlations of the von Mangoldt function $\Lambda$, the M\"obius function $\mu$, and general $1$-bounded multiplicative functions with digital phases over the polynomial ring $\Fq[T]$ across \emph{every} finite field $\Fq$ of arbitrary characteristic $p \ge 2$, including $\Ft[T]$ and cases where $p \mid k!$. Our five main results are as follows.
+
+First, for any fixed window width $W \ge 0$ and any circle-valued local function $\phi : \Fq^{W+1} \to \R/\Z$, we establish a complete dichotomy for $P(F) = \sum_{i=0}^{N-1-W} \phi(a_i,\dots,a_{i+W})$ on the $N$ nonleading digits of monic $F \in \MN(\Fq)$: the sums against $\Lambda$ and $\mu$ exhibit exponential power savings \emph{uniformly over all $\Fp$-affine additive twists} if and only if the centered two-sided bulk function $P^\circ$ is nonadditive (a condition testable on $2W+1$ sites). When $P^\circ$ is additive, $\mu$ retains uniform exponential cancellation while the untwisted prime sum has an explicit Hayes-character main term. As an immediate consequence, for every finite field $\Fq$ and every fixed subword $u \in \Fq^w$ of length $w \ge 2$ (including all-zero words)---as well as every single digit when $q \ge 3$---the subword count $K_u(P)$ on monic irreducibles is equidistributed modulo every integer $m \ge 2$ with an exponential error term; in particular, over $\Ft[T]$ both the binary Hamming weight modulo every odd $m \ge 3$ and the ``$11$'' and ``$111$'' block counts modulo every $m \ge 2$ are equidistributed on irreducibles. The proof bypasses $\ell^1$ Fourier obstructions by combining multi-step transfer-matrix contraction with a four-corner two-sided low-degree differencing argument that isolates two independent random convolution equations.
+
+Second, we prove the uniform quadratic-band bound $q^{7N/8+o(N)}$ for every nondegenerate banded quadratic digit form across \emph{all} characteristics $p \ge 2$ (including $\sum a_i^2$ in odd characteristic), closing the even-characteristic gap left open by M\'erai and Cheng and improving Cheng's odd-characteristic saving exponent from $1/20$ to $1/8$ (a factor of $2.5$), with arithmetic progression and short-interval savings up to codimension $d < (1/6-\varepsilon)N$.
+
+Third, for every degree $k \ge 2$ and every characteristic $p \ge 2$, we extend multilinear digit-band cancellation to \emph{macroscopic growing bandwidth} $W < N$ with savings exponential in $\ell = N-W$ uniformly under all additive perturbations of degree $<k$ (via multiplier-shift permutation filters and Lovett's analytic-rank subadditivity), prove that untwisted single-stride quadratic phases $Q_r$ enjoy uniform exponential cancellation across \emph{all} $1 \le r < N$, and obtain sharpened fixed-bandwidth exponents $d_*$ (giving $d_* = 1/34$, $5.95 \times 10^{-4}$, and $1.81 \times 10^{-5}$ for $q=2$ and $k=2,3,4$).
+
+Fourth, using a Selberg-style squared truncated digit majorant, we establish equidistribution of all fixed nondegenerate quadratic digit bands on one-missing-digit irreducibles for every prime power $q \ge 19$ across all characteristics, as well as equidistribution of arbitrary allowed subwords modulo every $m \ge 2$ on one-missing-digit irreducibles for all $q > 6^4$.
+
+Fifth, via cross-characteristic Fourier inversion over $\overline{\F}_\ell$ ($\ell \ne p$) and K\'atai's criterion, we prove that \emph{every} $1$-bounded multiplicative function on $\Fq[T]$ is orthogonal to $e(\alpha K_u(F))$ at every irrational frequency and every rational frequency whose denominator is not a power of $p$.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Main Results}
+%======================================================================
+
+\subsection{Setting and notation}
+Let $q = p^a$ be a prime power of arbitrary characteristic $p \ge 2$, and let $\Fq[T]$ be the univariate polynomial ring over $\Fq$. For an integer $N \ge 1$, let $\MN = \MN(\Fq)$ denote the set of monic polynomials of degree $N$ over $\Fq$, and let $\IN = \IN(\Fq) \subset \MN$ denote the subset of monic irreducible polynomials of degree $N$. Every $F \in \MN$ is uniquely determined by its $N$ nonleading coefficients (or \emph{digits}) $(a_0,a_1,\dots,a_{N-1}) \in \Fq^N$:
+\[
+  F(T) = T^N + \sum_{i=0}^{N-1} a_i T^i.
+\]
+Throughout the paper, all digital statistics are defined on the $N$ nonleading digits $(a_0,\dots,a_{N-1}) \in \Fq^N$. (Including the fixed leading digit $a_N = 1$ in a fixed-window digital function changes it only by a boundary function of $O_W(1)$ leading digits, which our main theorems handle explicitly.)
+
+We write $\Lambda$ for the polynomial von Mangoldt function ($\Lambda(P^e) = \deg P$ for $P$ monic irreducible and $e \ge 1$, and $\Lambda(F) = 0$ otherwise) and $\mu$ for the polynomial M\"obius function ($\mu(F) = (-1)^r$ if $F$ is a product of $r$ distinct monic irreducibles and $\mu(F) = 0$ otherwise). We write $e(t) := \exp(2\pi i t)$ for $t \in \R/\Z$, fix a nontrivial additive character $\psi : \Fq \to \C^\times$ given by $\psi(x) = e(\Tr_{q/p}(x)/p)$, and write $\E_{x \in S}$ for the uniform average $|S|^{-1}\sum_{x \in S}$.
+
+A function $\ell : \Fq^N \to \R/\Z$ is called \emph{affine additive} if $\ell(x) = c + \ell_0(x)$ where $c \in \R/\Z$ and $\ell_0 : \Fq^N \to \R/\Z$ is a group homomorphism of the underlying $\Fp$-vector space $\Fq^N \cong \Fp^{aN}$. By Pontryagin duality for $\Fq$ via the trace pairing $(x,y) \mapsto \Tr_{q/p}(xy)$, every affine additive phase has the form
+\[
+  e(\ell(F)) = e(c)\,\psi\!\left(\sum_{i=0}^{N-1} \xi_i a_i\right)
+\]
+for a unique constant phase $e(c)$ and frequency vector $\xi = (\xi_0,\dots,\xi_{N-1}) \in \Fq^N$. More generally, a map $\Phi : \Fq^N \to \R/\Z$ has \emph{additive degree} $\deg_\add \Phi < k$ if every $k$-fold discrete difference $\Delta_{h_1}\cdots\Delta_{h_k}\Phi$ vanishes identically on $\Fq^N$, where $(\Delta_h \Phi)(x) := \Phi(x+h)-\Phi(x)$. Note that this includes non-classical polynomial phases taking values in $\frac{1}{p^r}\Z/\Z$.
+
+\subsection{Background and motivation}
+The distribution of digital statistics along prime numbers is a classical topic in analytic number theory. Over the rational integers $\Z$, Mauduit and Rivat~\cite{MR10} resolved Gelfond's conjecture by proving that the base-$q$ sum of digits of primes is equidistributed modulo $m$ (for $(m,q-1)=1$), and subsequently~\cite{MR15} proved the corresponding prime number theorem along the Rudin--Shapiro sequence. Over function fields $\Fq[T]$, digital restrictions on irreducible polynomials have been investigated extensively: Ha~\cite{Ha16} and Tuxanidy--Wang~\cite{TW16} studied prescribed coefficients and coefficient sums in $\Fq$; Porritt~\cite{Por17a} proved a function-field analogue of Maynard's missing-digit prime theorem for $q > 17$; Bienvenu--L\^e~\cite{BL18} and Porritt~\cite{Por17b} studied linear and quadratic uniformity of $\mu$; Swaenepoel~\cite{Swa17} studied coordinates of field elements; and recently M\'erai~\cite{Mer24} and Cheng~\cite{Che26} established asymptotic equidistribution of the finite-field Rudin--Shapiro function and banded quadratic digit forms along monic irreducibles over $\Fq[T]$ under the assumption that \emph{the characteristic $p$ is odd}.
+
+Three major barriers remained open in this literature:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Characteristic $2$ and $p \mid k!$:} M\'erai~\cite{Mer24} and Cheng~\cite{Che26} assume $q$ odd because polarization of a quadratic form over $\F_{2^a}$ yields an alternating Toeplitz matrix with zero diagonal (and $2=0$ collapses diagonal terms), while classical higher-degree Weyl polarization divides by $k!$.
+  \item \textbf{Arbitrary circle-valued local functions and coprime-to-$p$ moduli:} Integer-valued pattern counts such as the binary Hamming weight $H(F) = \sum_{i<N} a_i$ or the overlapping ``$11$'' count $K_{11}(F) = \sum_{i<N-1} a_i a_{i+1}$ modulo $3$ over $\Ft[T]$ (or at irrational frequencies $\alpha \in \R/\Z$) have \emph{infinite additive degree} over $\Ft$, defeating finite-step Weyl polarization; moreover, at frequencies such as $\alpha = 1/3$ their Fourier $\ell^1$-norms exceed $2^{N/4}$, defeating individual-frequency prime Fourier bounds.
+  \item \textbf{Macroscopic bandwidth and missing-digit coupling:} Fixed-window arguments break down once the correlation span $W = W(N)$ grows linearly with $N$, and coupling digital phases with forbidden-digit subsets requires balancing Fourier support size against arithmetic saving.
+\end{enumerate}
+
+The present paper resolves all three barriers in a unified framework across every finite field $\Fq$.
+
+\subsection{Statement of main results}
+
+\subsubsection{Complete classification of circle-valued local digital functions}
+Fix a window width $W \ge 0$ and an arbitrary table $\phi : \Fq^{W+1} \to \R/\Z$. Set $c := \phi(0,\dots,0)$, and define the length-$N$ local digital sum on $\MN(\Fq)$ by
+\[
+  P(F) := \sum_{i=0}^{N-1-W} \phi(a_i, a_{i+1}, \dots, a_{i+W}) \in \R/\Z \qquad (N > W).
+\]
+Associated to $\phi$ is its \emph{centered two-sided bulk function} on the group $\Fq^{(\Z)}$ of finitely supported two-sided sequences $x = (x_i)_{i \in \Z}$:
+\begin{equation}\label{eq:bulk-def}
+  P^\circ(x) := \sum_{i \in \Z} \bigl(\phi(x_i, x_{i+1}, \dots, x_{i+W}) - c\bigr) \in \R/\Z.
+\end{equation}
+Since $x$ has finite support, the sum in~\eqref{eq:bulk-def} is finite. We say that $\phi$ has \emph{additive bulk} if $P^\circ : \Fq^{(\Z)} \to \R/\Z$ is a group homomorphism, and \emph{nonadditive bulk} otherwise.
+
+\begin{theorem}[Complete circle-valued local digital classification]\label{thm:grand-slam}
+Let $q = p^a$ be any prime power ($p \ge 2$), $W \ge 0$, and $\phi : \Fq^{W+1} \to \R/\Z$ any fixed table.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Nonadditive bulk.)} If $P^\circ$ is nonadditive, then there exists $\delta = \delta(q,\phi) > 0$ such that
+  \begin{equation}\label{eq:grand-slam-bound}
+    \sup_{\ell\text{ affine additive}}
+    \left(
+      \left|\sum_{F \in \MN} \Lambda(F)\,e\bigl(P(F)+\ell(F)\bigr)\right|
+      +
+      \left|\sum_{F \in \MN} \mu(F)\,e\bigl(P(F)+\ell(F)\bigr)\right|
+    \right)
+    \ll_{q,\phi} q^{(1-\delta)N}.
+  \end{equation}
+  Moreover, $P^\circ$ is nonadditive if and only if there exist $0 \le j \le W$, $a,b \in \Fq$, and $z \in \Fq^{(\Z)}$ with $\supp(z) \subseteq [j-W, W]$ (at most $2W+1$ sites) such that $\Delta_{a e_0}\Delta_{b e_j} P^\circ(z) \ne 0$ in $\R/\Z$.
+
+  \item \textup{(Additive bulk.)} If $P^\circ$ is additive, then $P^\circ(x) = L(\sum_{i\in\Z} x_i)$ for a unique homomorphism $L : \Fq \to \R/\Z$ satisfying $pL = 0$. Writing $D_-(a_0,\dots,a_{W-1})$ and $D_+(a_{N-W},\dots,a_{N-1})$ for the omitted left and right boundary sums of $\phi - c$ (when $N > 2W$), one has
+  \begin{equation}\label{eq:additive-main}
+    \sum_{F \in \MN} \Lambda(F)\,e(P(F))
+    = q^N e\bigl((N-W)c\bigr)\, m_\phi + O_{q,W}(q^{N/2}),
+  \end{equation}
+  where $m_\phi := \E_{U,V}\, e\bigl(L(U(1)-1) - D_-(U) - D_+(V)\bigr)$, with $U$ uniform on $(\Fq[T]/T^W(T-1))^\times$ and $V$ independently uniform on the top $W$ free digits $\Fq^W$. In particular, the untwisted prime sum has exponential cancellation if and only if $m_\phi = 0$, and no additive-bulk table satisfies~\eqref{eq:grand-slam-bound} uniformly over all affine additive twists. For $\mu$, however, one still has
+  \[
+    \sup_{\ell\text{ affine additive}}
+    \left|\sum_{F \in \MN} \mu(F)\,e\bigl(P(F)+\ell(F)\bigr)\right|
+    \ll_{q,W,\varepsilon} q^{(3/4+\varepsilon)N}
+  \]
+  for every $\varepsilon > 0$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:grand-slam} imposes \emph{no} assumption of finite additive degree or $p$-power torsion on $\phi$; it covers irrational frequencies and moduli coprime to $p$ verbatim. For any fixed word $u \in \Fq^w$ ($w \ge 1$), let $K_u(F)$ denote the number of overlapping occurrences of $u$ in $(a_0,\dots,a_{N-1})$.
+
+\begin{corollary}[Individual subword equidistribution modulo every $m$]\label{cor:single-word}
+Let $q = p^a$ be any prime power and $u \in \Fq^w$ be any fixed word of length $w \ge 1$ (including all-zero words). Let $\alpha \in \R/\Z \setminus \{0\}$. Then $\phi = \alpha \ind_{\{u\}}$ has nonadditive bulk---and hence satisfies~\eqref{eq:grand-slam-bound}---in all cases \emph{except} the single resonance $q = 2$, $w = 1$, and $\alpha \equiv 1/2 \pmod 1$.
+
+Consequently, whenever $w \ge 2$ (for any $q \ge 2$) or $w = 1$ and $q \ge 3$, for every fixed integer $m \ge 2$ and every residue $r \in \Z/m\Z$ there exists $\delta = \delta(q,u,m) > 0$ such that
+\[
+  \#\bigl\{P \in \IN(\Fq) : K_u(P) \equiv r \pmod m\bigr\}
+  = \frac{\#\IN(\Fq)}{m} + O_{q,u,m}\!\left(\frac{q^{(1-\delta)N}}{N}\right).
+\]
+Over $\Ft[T]$, the binary Hamming weight $H(P) = K_1(P)$ is equidistributed modulo every odd integer $m \ge 3$ with exponential error, whereas $\sum_{F \in \MN(\Ft)} \Lambda(F)(-1)^{H(F)} = 2^N - 2$ for every $N \ge 2$.
+\end{corollary}
+
+\begin{corollary}[Joint subword equidistribution]\label{cor:joint-words}
+Let $u_1,\dots,u_r$ be nonempty words over $\Fq$, let $W := \max_j |u_j| - 1$, and let $m \ge 2$. For each nonzero $\mathbf{t} = (t_1,\dots,t_r) \in (\Z/m\Z)^r$, write $\sum_{j=1}^r (t_j/m)K_{u_j}(F) = P_{\phi_{\mathbf{t}}}(F) + R_{\mathbf{t}}(a_{N-W},\dots,a_{N-1})$, where $\phi_{\mathbf{t}} : \Fq^{W+1} \to \R/\Z$ pads each shorter word $u_j$ into the left positions of the width-$(W+1)$ window and $R_{\mathbf{t}}$ collects the finitely many terminal occurrences ending after position $N-1-W$. Then $(K_{u_1}(P),\dots,K_{u_r}(P)) \bmod m$ is equidistributed on $\IN(\Fq)$ (with exponential error) if and only if for every nonzero $\mathbf{t} \in (\Z/m\Z)^r$, either $P_{\phi_{\mathbf{t}}}^\circ$ is nonadditive, or $P_{\phi_{\mathbf{t}}}^\circ$ is additive and the unit-class boundary mean $\E_{U,V}\, e(L(U(1)-1) - D_-(U) - D_+(V) + R_{\mathbf{t}}(V))$ vanishes.
+\end{corollary}
+
+\begin{corollary}[Arithmetic progressions, short intervals, and prescribed digits]\label{cor:affine}
+In Theorem~\ref{thm:grand-slam}\textup{(a)}, for every $\varepsilon > 0$ and every affine $\Fp$-subspace $\mathcal{V} \subset \MN(\Fq)$ of effective $\Fq$-codimension $d := \log_q [\Fq^N : \mathcal{V}] \le (\delta - \varepsilon)N$ (in particular, any arithmetic progression of modulus degree $d$, any short interval prescribing the top $d$ free digits, or any choice of $d$ prescribed $\Fq$-digit positions), one has
+\[
+  \left|\sum_{F \in \mathcal{V}} \Lambda(F)\,e(P(F))\right|
+  +
+  \left|\sum_{F \in \mathcal{V}} \mu(F)\,e(P(F))\right|
+  \ll_{q,\phi,\varepsilon} q^{N-d - \varepsilon N}.
+\]
+\end{corollary}
+
+\subsubsection{All-characteristic $q^{7N/8}$ quadratic bands}
+For banded quadratic digit polynomials, we obtain a much stronger explicit saving exponent across all characteristics, closing the even-characteristic gap of M\'erai~\cite{Mer24} and Cheng~\cite{Che26} and improving Cheng's odd-characteristic saving exponent from $1/20$ to $1/8$ (a factor of $2.5$).
+
+\begin{theorem}[All-characteristic $q^{7N/8}$ quadratic bands]\label{thm:quad-78}
+Let $q = p^a$ be any prime power ($p \ge 2$), $C \ge 0$, and let $Q(F) = \sum_{r=0}^C c_r \sum_{i=0}^{N-1-r} a_i a_{i+r}$ ($c_r \in \Fq$) be a quadratic digit band whose symmetric Laurent symbol
+\[
+  S(z) := 2c_0 + \sum_{r=1}^C c_r (z^r + z^{-r}) \in \Fq[z,z^{-1}]
+\]
+is nonzero. (In odd characteristic this is every nonzero band, including $\sum a_i^2$; in characteristic $2$ it means $c_r \ne 0$ for some $r \ge 1$.) Then for $w \in \{\Lambda, \mu\}$ and every $\varepsilon > 0$,
+\begin{equation}\label{eq:quad-78}
+  \sup_{\ell\text{ affine additive}}
+  \left|\sum_{F \in \MN(\Fq)} w(F)\,\psi(Q(F))\,e(\ell(F))\right|
+  \ll_{q,Q,\varepsilon} q^{(7/8+\varepsilon)N}.
+\end{equation}
+Moreover, for any unit arithmetic progression $F \equiv r_0 \pmod M$ ($\deg M = d$, $(r_0,M)=1$) or any short interval prescribing the top $d$ free digits, if $d \le (1/6 - \varepsilon)N$ then
+\begin{equation}\label{eq:quad-ap}
+  \left|\sum_{\substack{F \in \MN(\Fq) \\ F \in \mathcal{A}}} w(F)\,\psi(Q(F))\right|
+  \ll_{q,Q,\varepsilon} q^{N-d - \eta N}
+\end{equation}
+for some $\eta = \eta(\varepsilon) > 0$.
+\end{theorem}
+
+\subsubsection{Macroscopic growing bandwidth and all-degree multilinear bands}
+Next we allow the bandwidth $W = W(N)$ to grow linearly with $N$ for multilinear digit bands of arbitrary degree $k \ge 2$ across all characteristics $p \ge 2$ (including $p \mid k!$). Write a normalized degree-$k$ multilinear band as
+\[
+  P_k(F) = \sum_{\mathbf{d} \in \mathcal{S}} c_{\mathbf{d}} \sum_{i=0}^{N-1-d_{k-1}} a_i a_{i+d_1} \cdots a_{i+d_{k-1}},
+\]
+where $\mathcal{S}$ is a finite nonempty set of strictly increasing tuples $0 < d_1 < \dots < d_{k-1} \le W$ with nonzero coefficients $c_{\mathbf{d}} \in \Fq^\times$ and $W = \max_{\mathbf{d}\in\mathcal{S}} d_{k-1}$. Set
+\[
+  \ell := N - W, \qquad
+  \beta_{q,k} := 1 - (1 - q^{-1})^{k-1}, \qquad
+  g_{q,k} := -\log_q \beta_{q,k}, \qquad
+  s_k := \binom{k}{2}.
+\]
+
+\begin{theorem}[Macroscopic bandwidth, all-stride quadratic phases, and sharpened fixed-band rates]\label{thm:macro}
+Let $q = p^a$ be any prime power ($p \ge 2$), $k \ge 2$, and $w \in \{\Lambda, \mu\}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Macroscopic bandwidth.)} Uniformly over all $N \ge 2$, all bandwidths $1 \le W < N$, and all nonzero degree-$k$ multilinear bands $P_k$ of bandwidth $W$,
+  \begin{equation}\label{eq:macro-bound}
+    \sup_{\deg_\add \Phi < k}
+    \left|\sum_{F \in \MN(\Fq)} w(F)\,\psi(P_k(F))\,e(\Phi(F))\right|
+    \ll_{q,k} (N+1)^{O_k(1)}\, q^{N - c_{q,k}\ell},
+  \end{equation}
+  where $c_{q,k} = g_{q,k}^2 / (16 k\, 2^{s_k + 2k - 2}) > 0$. In particular, $W \le (1-\eta)N$ gives an exponential saving in $N$, and $\ell/\log N \to \infty$ gives a super-polynomial saving; both scale thresholds in $\ell$ are sharp up to constants for the uniform perturbed bound.
+
+  \item \textup{(All-stride single quadratic phase.)} For the untwisted single-stride quadratic sum $Q_r(F) = \sum_{i=0}^{N-1-r} a_i a_{i+r}$, there exists $\varepsilon_q > 0$ such that
+  \begin{equation}\label{eq:all-stride}
+    \max_{1 \le r < N}
+    \left|\sum_{F \in \MN(\Fq)} w(F)\,\psi(Q_r(F))\right|
+    \ll_q q^{(1-\varepsilon_q)N}.
+  \end{equation}
+
+  \item \textup{(Sharpened fixed-band exponents.)} For fixed $W = O(1)$ and any $\varepsilon > 0$,~\eqref{eq:macro-bound} holds with $c_{q,k}\ell$ replaced by $(d_* - \varepsilon)N$ and implied constant depending on $q, k, W, \varepsilon$, where
+  \begin{equation}\label{eq:dstar}
+    u_* := \frac{g_{q,k}}{2k + g_{q,k}/(k\,2^{k-1})}, \qquad
+    d_* := \frac{g_{q,k}\,u_*}{k\,2^{2k-2}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+For $q = 2$, the formula~\eqref{eq:dstar} gives $d_* = 1/34 \approx 0.0294$ ($k=2$), $d_* \approx 5.95 \times 10^{-4}$ ($k=3$), and $d_* \approx 1.81 \times 10^{-5}$ ($k=4$), improving on the macroscopic constant $c_{2,k}$ of part~\textup{(a)} by factors of $7.5\times$, $21.2\times$, and $127.9\times$, respectively.
+
+\subsubsection{Missing-digit equidistribution}
+Let $A = \Fq \setminus \{d_0\}$ ($|A| = q - 1$) be an alphabet omitting one forbidden digit $d_0 \in \Fq$, and let $\MN(A) := \{F \in \MN(\Fq) : a_0,\dots,a_{N-1} \in A\}$ and $\IN(A) := \IN(\Fq) \cap \MN(A)$. By Porritt~\cite[Theorem~1 and Remark, p.~8]{Por17a}, for every prime power $q > 17$,
+\begin{equation}\label{eq:porritt-count}
+  \#\IN(A) \sim \frac{q}{q-1}\,\kappa_A\,\frac{(q-1)^N}{N}, \qquad
+  \kappa_A = \begin{cases} 1 & \text{if } d_0 = 0, \\ 1 - \frac{1}{q-1} & \text{if } d_0 \ne 0. \end{cases}
+\end{equation}
+
+\begin{theorem}[Missing-digit digital phases]\label{thm:missing}
+Let $A = \Fq \setminus \{d_0\}$ omit one digit.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Fixed quadratic bands for all $q \ge 19$.)} For every prime power $q \ge 19$ (of any characteristic $p \ge 2$) and every fixed nondegenerate quadratic band $Q$ (fixed bandwidth $C$ independent of $N$) as in Theorem~\ref{thm:quad-78}, there exists $\eta_q > 0$ such that for $w \in \{\Lambda, \mu\}$,
+  \[
+    \left|\sum_{F \in \MN(A)} w(F)\,\psi(Q(F))\right|
+    \ll_{q,Q} (q-1)^N q^{-\eta_q N}.
+  \]
+  In particular, the values of $Q(P)$ are equidistributed over $\Fq$ along one-missing-digit irreducibles $P \in \IN(A)$ for every prime power $q \ge 19$.
+
+  \item \textup{(Fixed higher-degree multilinear bands.)} Using Theorem~\ref{thm:macro}\textup{(c)}, the same missing-digit equidistribution holds across all characteristics $p \ge 2$ for every fixed cubic multilinear band (fixed bandwidth $W$ independent of $N$) over $\Fq[T]$ with $q \ge 2^{10} = 1{,}024$ and every fixed quartic multilinear band with $q \ge 2^{13} = 8{,}192$.
+
+  \item \textup{(Arbitrary allowed subwords for $q > 6^4$.)} For every prime power $q > 6^4 = 1{,}296$, every fixed nonempty word $u \in A^w$ over the allowed alphabet $A$, and every fixed integer $m \ge 2$, the occurrence count $K_u(P)$ is equidistributed modulo $m$ along $\IN(A)$ with an exponential error relative to $(q-1)^N/N$, and the corresponding signed M\"obius sum saves exponentially relative to $(q-1)^N$.
+\end{enumerate}
+\end{theorem}
+
+\subsubsection{Orthogonality for all $1$-bounded multiplicative functions}
+Finally, for general $1$-bounded multiplicative functions $\nu$ (not only $\mu$), cross-characteristic Fourier inversion yields unconditional orthogonality to word counts at all non-$p$-primary frequencies.
+
+\begin{theorem}[Arbitrary $1$-bounded multiplicative functions]\label{thm:mult-katai}
+Let $q = p^a$ be any prime power, $u \in \Fq^w$ any fixed nonempty word, and $\alpha \in \R/\Z$. Suppose that either $\alpha$ is irrational or $\alpha$ is rational in lowest terms with denominator divisible by a prime $\ell \ne p$. Then for every $1$-bounded multiplicative function $\nu$ on monic polynomials in $\Fq[T]$,
+\begin{equation}\label{eq:mult-katai}
+  \lim_{N \to \infty} q^{-N} \sum_{F \in \MN(\Fq)} \nu(F)\,e\bigl(\alpha K_u(F)\bigr) = 0.
+\end{equation}
+For fixed rational $\alpha$ as above, the finite-$N$ average satisfies
+\[
+  \left|q^{-N}\sum_{F \in \MN(\Fq)} \nu(F)\,e\bigl(\alpha K_u(F)\bigr)\right|
+  \ll_{q,u,\alpha} (\log\log N)^{-1/2}.
+\]
+More generally, for any fixed table $\phi : \Fq^{W+1} \to \R/\Z$, let $\Gamma_\phi \subset \R/\Z$ be the subgroup generated by sums of $\phi - c$ around closed walks based at $0^W$ in the de Bruijn graph on $\Fq^W$; whenever $\Gamma_\phi$ admits a quotient of prime order $\ell \ne p$,~\eqref{eq:mult-katai} holds with $e(P(F))$ in place of $e(\alpha K_u(F))$.
+\end{theorem}
+
+\subsection{Outline of the paper}
+Section~\ref{sec:prelim} collects the polynomial Vaughan and M\"obius identities, divisor bounds, trace duality, and transfer-matrix unitarity. Section~\ref{sec:grand-slam} proves Theorem~\ref{thm:grand-slam} and Corollaries~\ref{cor:single-word}--\ref{cor:affine}. Section~\ref{sec:quad} proves Theorem~\ref{thm:quad-78}. Section~\ref{sec:macro} proves Theorem~\ref{thm:macro}. Section~\ref{sec:missing} proves Theorem~\ref{thm:missing}. Section~\ref{sec:mult} proves Theorem~\ref{thm:mult-katai}. Section~\ref{sec:obstructions} records the sharp obstructions and summarizes our accompanying reproducible computational checks.
+
+%======================================================================
+\section{Preliminaries}\label{sec:prelim}
+%======================================================================
+
+\subsection{Vaughan and M\"obius decompositions over \texorpdfstring{$\Fq[T]$}{Fq[T]}}
+Let $*$ denote Dirichlet convolution on monic polynomials in $\Fq[T]$: $(f*g)(F) = \sum_{AB=F} f(A)g(B)$, where $A,B$ range over monic polynomials. Let $\ind(F) \equiv 1$ on monics.
+
+\begin{lemma}[Vaughan and M\"obius identities]\label{lem:vaughan}
+Fix integers $1 \le U, V < N$. Set $\Lambda_{\le U} := \Lambda \ind_{\deg \le U}$, $\mu_{\le V} := \mu \ind_{\deg \le V}$, and $\mu_{>V} := \mu - \mu_{\le V}$. For every $F \in \MN(\Fq)$ with $N > U$,
+\begin{equation}\label{eq:vaughan-lambda}
+  \Lambda(F)
+  = (\mu_{\le V} * \log_q)(F)
+    - (\mu_{\le V} * \Lambda_{\le U} * \ind)(F)
+    + (\mu_{>V} * \Lambda_{>U} * \ind)(F),
+\end{equation}
+where $\log_q(F) := \deg F$. Likewise, with $m := \mu_{\le U}$, for every $F \in \MN(\Fq)$ with $N > U$,
+\begin{equation}\label{eq:vaughan-mu}
+  \mu(F)
+  = -(m * m * \ind)(F)
+    + \bigl((\mu - m) * (\mu - m) * \ind\bigr)(F).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\Lambda = \mu * \log_q$ and $\Lambda * \ind = \log_q$, splitting $\mu = \mu_{\le V} + \mu_{>V}$ and $\Lambda = \Lambda_{\le U} + \Lambda_{>U}$ yields
+\[
+  \Lambda
+  = \mu_{\le V} * \log_q + \mu_{>V} * (\Lambda_{\le U} + \Lambda_{>U}) * \ind.
+\]
+Using $\mu_{>V} * \ind = \delta_1 - \mu_{\le V} * \ind$ in the middle term gives
+\[
+  \Lambda
+  = \Lambda_{\le U} + \mu_{\le V} * \log_q - \mu_{\le V} * \Lambda_{\le U} * \ind + \mu_{>V} * \Lambda_{>U} * \ind,
+\]
+and $\Lambda_{\le U}(F) = 0$ for $\deg F = N > U$, proving~\eqref{eq:vaughan-lambda}. For~\eqref{eq:vaughan-mu}, expand
+\[
+  (\mu - m) * (\mu - m) * \ind
+  = \mu * (\mu * \ind) - 2 m * (\mu * \ind) + m * m * \ind
+  = \mu - 2m + m * m * \ind,
+\]
+and note that $m(F) = 0$ for $\deg F = N > U$.
+\end{proof}
+
+In~\eqref{eq:vaughan-lambda} and~\eqref{eq:vaughan-mu} with $U = V$, every term decomposes into:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Type I sums} of the form $\sum_{\deg b = d} \alpha_b \sum_{a \in \mathcal{M}_{N-d}} f(ab)$ with $0 \le d \le 2U$ (for $\mu_{\le U} * \log_q$, write $\log_q(a) = N - d$, which is constant on $\mathcal{M}_{N-d}$), where $|\alpha_b| \le N$ for $\Lambda$ and $|\alpha_b| \le \tau(b)$ for $\mu$; and
+  \item \emph{Type II sums} of the form $\sum_{a \in \mathcal{M}_A} \sum_{b \in \mathcal{M}_B} \alpha_a \beta_b f(ab)$ with $A + B = N$, $\min(A,B) > U$, where $|\alpha_a| \le 1$, $|\beta_b| \le N$ (for $\Lambda$, grouping $\mu_{>V} * (\Lambda_{>U} * \ind)$ and noting $0 \le (\Lambda_{>U} * \ind)(b) \le (\Lambda * \ind)(b) = \deg b$) or $|\alpha_a| \le 1$, $|\beta_b| \le \tau(b)$ (for $\mu$, grouping $(\mu-m)*\ind$ into one variable).
+\end{itemize}
+
+\subsection{Polynomial divisor bounds}
+For a monic polynomial $F \in \Fq[T]$, let $\tau_r(F)$ denote the number of ordered $r$-tuples of monic polynomials whose product is $F$, and put $\tau := \tau_2$. For any nonzero (not necessarily monic) polynomial $F \in \Fq[T]$, we extend this convention by setting $\tau_r(F) := \tau_r(F/\operatorname{lc}(F))$.
+
+\begin{lemma}[{Divisor bounds in $\Fq[T]$}]\label{lem:divisor}
+For every $j \ge 0$ and $r \ge 1$,
+\[
+  \E_{F \in \mathcal{M}_j(\Fq)}[\tau_r(F)] = \binom{j + r - 1}{r - 1}.
+\]
+In particular, $\E_{F \in \mathcal{M}_j}[\tau(F)^2] \le \E_{F \in \mathcal{M}_j}[\tau_4(F)] = \binom{j+3}{3}$. Moreover, uniformly over all nonzero $F \in \Fq[T]$ of degree $\le N$,
+\[
+  \tau(F) \le q^{O_q(N/\log(N+2))} = q^{o_q(N)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Comparing coefficients of $u^j$ in $\zeta_{\Fq[T]}(u)^r = (1-qu)^{-r} = \sum_{j \ge 0} \binom{j+r-1}{r-1} q^j u^j$ gives the exact mean of $\tau_r$, and $\tau(P^e)^2 = (e+1)^2 \le \binom{e+3}{3} = \tau_4(P^e)$ gives $\tau^2 \le \tau_4$. For the pointwise bound, split irreducible factors $P \mid F$ at $\deg P \le \frac{1}{2}\log_q(N+2)$: there are $O_q(\sqrt{N+2})$ small irreducibles, each with exponent $\le N$, contributing $(N+1)^{O_q(\sqrt{N+2})}$; the remaining factors satisfy $\sum \deg P \le N$ and $\deg P > \frac{1}{2}\log_q(N+2)$, so their multiplicities sum to at most $2N/\log_q(N+2)$, contributing at most $2^{2N/\log_q(N+2)}$.
+\end{proof}
+
+\subsection{Fourier analysis and transfer matrices on \texorpdfstring{$\Fq^N$}{Fq\string^N}}
+For $f : \Fq^N \to \C$, define its normalized additive Fourier transform by
+\[
+  \widehat{f}(\xi) := q^{-N} \sum_{x \in \Fq^N} f(x)\,\psi\bigl(-\langle \xi, x \rangle\bigr), \qquad
+  \langle \xi, x \rangle := \sum_{i=0}^{N-1} \xi_i x_i \in \Fq.
+\]
+Then $f(x) = \sum_{\xi \in \Fq^N} \widehat{f}(\xi)\psi(\langle \xi, x \rangle)$, Parseval reads $\sum_{\xi} |\widehat{f}(\xi)|^2 = \E_x |f(x)|^2 =: \|f\|_{L^2}^2$, and the algebra norm $\|f\|_{\mathcal{A}} := \sum_{\xi \in \Fq^N} |\widehat{f}(\xi)|$ satisfies $\|fg\|_{\mathcal{A}} \le \|f\|_{\mathcal{A}}\|g\|_{\mathcal{A}}$.
+
+Given $W \ge 0$ and $\phi : \Fq^{W+1} \to \R/\Z$, associate to each $\xi \in \Fq$ the $q^W \times q^W$ transfer matrix $M_\xi$ indexed by states $u, v \in \Fq^W$ as follows. For $W \ge 1$,
+\[
+  (M_\xi)_{u, v} :=
+  \begin{cases}
+    q^{-1} e\bigl(\phi(u, x)\bigr)\,\psi(-\xi x) & \text{if } v = (u_2,\dots,u_W, x) \text{ for some } x \in \Fq,\\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+For $W = 0$, $M_\xi$ is the $1 \times 1$ scalar $q^{-1}\sum_{x \in \Fq} e(\phi(x))\psi(-\xi x)$.
+
+\begin{lemma}[Transfer-matrix unitarity]\label{lem:unitarity}
+For every $W \ge 0$, every table $\phi : \Fq^{W+1} \to \R/\Z$, and every integer $l \ge 1$,
+\begin{equation}\label{eq:unitarity}
+  \sum_{\xi \in \Fq} M_\xi^* M_\xi = I_{q^W}, \qquad
+  \sum_{\boldsymbol{\xi} \in \Fq^l} \|M_{\xi_1}\cdots M_{\xi_l}\|_\Frob^2 = q^W.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $W = 0$, the first identity is scalar Parseval. For $W \ge 1$, write $v, v' \in \Fq^W$ as $v = (r, x)$ and $v' = (r', x')$ with $r, r' \in \Fq^{W-1}$ and $x, x' \in \Fq$. Then
+\[
+  \sum_{\xi \in \Fq} (M_\xi^* M_\xi)_{v, v'}
+  = q^{-2} \sum_{u \in \Fq^W} \ind_{u = (\cdot, r)} \ind_{u = (\cdot, r')}
+    e\bigl(\phi(u, x') - \phi(u, x)\bigr) \sum_{\xi \in \Fq} \psi\bigl(\xi(x - x')\bigr).
+\]
+The inner character sum equals $q\,\ind_{x = x'}$. When $x = x'$ and $r = r'$ (i.e., $v = v'$), the phase vanishes and there are exactly $q$ predecessors $u = (y, r)$ ($y \in \Fq$), giving $q^{-2} \cdot q \cdot q = 1$. When $v \ne v'$, either $x \ne x'$ or $r \ne r'$, giving $0$. This proves $\sum_\xi M_\xi^* M_\xi = I_{q^W}$. Inductively,
+\[
+  \sum_{\xi_1,\dots,\xi_l} \Tr\!\left(M_{\xi_l}^*\cdots M_{\xi_1}^* M_{\xi_1}\cdots M_{\xi_l}\right)
+  = \sum_{\xi_2,\dots,\xi_l} \Tr\!\left(M_{\xi_l}^*\cdots M_{\xi_2}^* I_{q^W} M_{\xi_2}\cdots M_{\xi_l}\right)
+  = \dots = \Tr(I_{q^W}) = q^W. \qedhere
+\]
+\end{proof}
+
+%======================================================================
+\section{Complete Classification of Circle-Valued Local Digital Functions}\label{sec:grand-slam}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:grand-slam} and Corollaries~\ref{cor:single-word}--\ref{cor:affine}. Fix $q = p^a$, $W \ge 0$, and $\phi : \Fq^{W+1} \to \R/\Z$ with $c = \phi(0,\dots,0)$ and centered bulk $B := P^\circ$ as in~\eqref{eq:bulk-def}.
+
+\subsection{The \texorpdfstring{$2W+1$}{2W+1}-site witness and multi-step contraction}
+
+\begin{lemma}[Finite witness of nonadditivity]\label{lem:witness}
+The bulk function $B : \Fq^{(\Z)} \to \R/\Z$ is nonadditive if and only if there exist $0 \le j \le W$, $a,b \in \Fq$, and $z \in \Fq^{(\Z)}$ with $\supp(z) \subseteq [j-W, W]$ such that
+\begin{equation}\label{eq:witness}
+  \Delta_{a e_0}\Delta_{b e_j} B(z)
+  = B(z + a e_0 + b e_j) - B(z + a e_0) - B(z + b e_j) + B(z) \ne 0 \quad \text{in }\R/\Z.
+\end{equation}
+In particular, $\supp(z) \cup \{0,j\}$ lies inside $[-W, W]$, which has $2W+1$ sites.
+\end{lemma}
+
+\begin{proof}
+Every group homomorphism $B : \Fq^{(\Z)} \to \R/\Z$ has identically vanishing second differences. Conversely, suppose $\Delta_{a e_i}\Delta_{b e_{i'}} B(z) = 0$ for all $i, i' \in \Z$, all $a, b \in \Fq$, and all $z \in \Fq^{(\Z)}$. Then for every $i \in \Z$ and $a \in \Fq$, the increment $z \mapsto B(z + a e_i) - B(z)$ is invariant under changing any single coordinate of $z$ (including coordinate $i$ itself). Stepping coordinate-by-coordinate to $0$ yields $B(z + a e_i) - B(z) = B(a e_i) - B(0) = B(a e_i)$ for all $z \in \Fq^{(\Z)}$. By induction on $|\supp(z)|$, $B(z) = \sum_i B(z_i e_i)$, and setting $z = b e_i$ shows $a \mapsto B(a e_i)$ is additive on $\Fq$. Thus $B$ is a group homomorphism.
+
+Hence, if $B$ is nonadditive, some $\Delta_{a e_i}\Delta_{b e_{i'}} B(z) \ne 0$. By symmetry of $\Delta_{a e_i}$ and $\Delta_{b e_{i'}}$ and translation invariance of $B$, we may assume $i = 0$ and $i' = j \ge 0$. A window $[r, r+W]$ contributes to $\Delta_{a e_0}\Delta_{b e_j} B(z)$ only if it contains both $0$ and $j$, which requires $j - W \le r \le 0$. Thus $j \le W$, and the union of all contributing windows is $[j-W, W]$. Zeroing $z$ outside $[j-W, W]$ leaves $\Delta_{a e_0}\Delta_{b e_j} B(z)$ unchanged, yielding~\eqref{eq:witness}.
+\end{proof}
+
+\begin{lemma}[Uniform multi-step transfer-matrix contraction]\label{lem:contraction}
+Suppose $B = P^\circ$ is nonadditive. Then there exist constants $C = C(q,\phi) < \infty$ and $\sigma = \sigma(q,\phi) \in (0,1)$ such that for every integer $l \ge 1$, every frequency tuple $\boldsymbol{\xi} = (\xi_1,\dots,\xi_l) \in \Fq^l$, and all boundary states $u, v \in \Fq^W$,
+\begin{equation}\label{eq:contraction}
+  \bigl|(M_{\xi_1}\cdots M_{\xi_l})_{u,v}\bigr| \le C \sigma^l.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $l_0 := 3W + 1$, and fix any initial state $u \in \Fq^W$, final state $v \in \Fq^W$, and frequency tuple $\boldsymbol{\xi} = (\xi_0,\dots,\xi_{3W}) \in \Fq^{l_0}$. An entry $(M_{\xi_0}\cdots M_{\xi_{3W}})_{u,v}$ is the sum, weighted by $q^{-l_0}$, over all paths $(x_0,\dots,x_{3W}) \in \Fq^{l_0}$ whose final $W$ digits equal $v$:
+\[
+  (M_{\xi_0}\cdots M_{\xi_{3W}})_{u,v}
+  = q^{-(3W+1)} \sum_{x_0,\dots,x_{2W} \in \Fq}
+    e\!\left(\sum_{k=0}^{3W} \phi(x_{k-W},\dots,x_k)\right)
+    \psi\!\left(-\sum_{k=0}^{3W} \xi_k x_k\right),
+\]
+where $(x_{-W},\dots,x_{-1}) = u$ and $(x_{2W+1},\dots,x_{3W}) = v$. Choose a witness $(j, a, b, z)$ from Lemma~\ref{lem:witness}, and embed it into the $2W+1$ free digits $(x_0,\dots,x_{2W})$ by placing site $0$ at position $W$ and site $j$ at position $W+j$. Since $[j-W, W] + W = [j, 2W] \subseteq [0, 2W]$, all $2W+1$ sites of the witness are free, and every window containing both $W$ and $W+j$ has endpoint $k \in [W+j, 2W] \subseteq [0, 3W]$, so all contributing windows appear in the sum. Because the mixed difference $\Delta_{a e_W}\Delta_{b e_{W+j}}$ kills all exterior digits (including $u$ and $v$) and kills the linear phase $-\sum_k \xi_k x_k$, the four corners of the embedded witness rectangle cannot all have the same phase. By strictness of the triangle inequality on the $q^{2W+1}$ summands,
+\[
+  \bigl|(M_{\xi_0}\cdots M_{\xi_{3W}})_{u,v}\bigr| < q^{-(3W+1)} \cdot q^{2W+1} = q^{-W}.
+\]
+Summing over all $q^W$ final states $v \in \Fq^W$ gives $\sum_{v \in \Fq^W} |(M_{\xi_0}\cdots M_{\xi_{3W}})_{u,v}| < 1$. Because there are finitely many choices of $(u, \boldsymbol{\xi}) \in \Fq^W \times \Fq^{l_0}$, the maximum row-sum norm satisfies
+\[
+  \kappa := \max_{\boldsymbol{\xi} \in \Fq^{l_0}} \|M_{\xi_0}\cdots M_{\xi_{3W}}\|_\infty < 1.
+\]
+Submultiplicativity of $\|\cdot\|_\infty$ (together with $\|M_\xi\|_\infty \le 1$ for every step) gives $\|M_{\xi_1}\cdots M_{\xi_l}\|_\infty \le \kappa^{\lfloor l/l_0 \rfloor}$, yielding~\eqref{eq:contraction} with $\sigma = \kappa^{1/l_0} < 1$.
+\end{proof}
+
+\subsection{Type I: Laurent rational-fraction kernel decomposition}
+
+\begin{proposition}[Uniform Type I estimate]\label{prop:type1-local}
+Suppose $B = P^\circ$ is nonadditive, and let $\sigma < 1$ be as in Lemma~\ref{lem:contraction}. Then for every affine additive $\ell : \Fq^N \to \R/\Z$ and every integer $0 \le d \le N/4$, setting $f(F) := e(P(F) + \ell(F))$,
+\begin{equation}\label{eq:type1-local}
+  \E_{b \in \mathcal{M}_d(\Fq)} \left|\E_{a \in \mathcal{M}_{N-d}(\Fq)} f(ab)\right|
+  \ll_{q,\phi} (d+1)\,\sigma^{N-2d}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $\ell(F) = c_0 + \Tr_{q/p}(\langle \xi_\ell, a(F) \rangle)/p$. For a fixed monic $b(T) = \sum_{j=0}^d b_j T^j \in \mathcal{M}_d$, let $a(T) = T^{N-d} + \tilde{a}(T)$ with $\tilde{a} \in \Fq[T]_{<N-d}$. Expanding $f(ab)$ in the additive Fourier basis of $\Fq^N$ and averaging over $\tilde{a}$ annihilates every frequency $\xi \in \Fq^N$ except those in the kernel
+\[
+  W_b := \left\{\xi \in \Fq^N : \sum_{j=0}^d b_j \xi_{i+j} = 0 \ \text{ for all } 0 \le i < N-d\right\},
+\]
+while the monic translate $T^{N-d}b$ contributes only a unit-modulus phase. Thus
+\[
+  \left|\E_{a \in \mathcal{M}_{N-d}} f(ab)\right|
+  \le \sum_{\xi \in W_b} \bigl|\widehat{e(P)}(\xi - \xi_\ell)\bigr|.
+\]
+For any polynomial $v \in \Fq[T]$ with $\deg v < d$, expand the rational function $v(T)/b(T) = \sum_{k=1}^\infty c_k T^{-k}$ in $\Fq((T^{-1}))$ and denote its first $N$ Laurent digits by $(v/b)_{[N]} := (c_1,\dots,c_N) \in \Fq^N$. Multiplying by $b(T)$ shows that $(v/b)_{[N]} \in W_b$, and the first $d$ digits $(c_1,\dots,c_d)$ uniquely recover $v$ via $v = \lfloor b \sum_{k=1}^d c_k T^{-k} \rfloor$. Since $|W_b| = q^d$, the map $v \mapsto (v/b)_{[N]}$ is a bijection from $\Fq[T]_{<d}$ onto $W_b$.
+
+Writing each fraction $v/b$ in lowest terms as $v_0/g$ with $g \mid b$ monic of degree $0 \le r \le d$, $\deg v_0 < r$, and $(v_0, g) = 1$, and noting that the proportion of $b \in \mathcal{M}_d$ divisible by $g$ is exactly $q^{-r}$, we obtain
+\begin{equation}\label{eq:type1-fractions}
+  \E_{b \in \mathcal{M}_d} \left|\E_{a \in \mathcal{M}_{N-d}} f(ab)\right|
+  \le \sum_{r=0}^d q^{-r} \sum_{\substack{g \in \mathcal{M}_r \\ \deg v_0 < r,\, (v_0,g)=1}}
+      \bigl|\widehat{e(P)}\bigl((v_0/g)_{[N]} - \xi_\ell\bigr)\bigr|.
+\end{equation}
+For fixed $r \le d \le N/4$, any two distinct reduced fractions $v_1/g_1 \ne v_2/g_2$ of denominator degree $r$ satisfy $(v_1 g_2 - v_2 g_1)/(g_1 g_2) \ne 0$ with numerator degree $< 2r$ and denominator degree $2r$, so their first $2r$ Laurent digits must differ. Subtracting the fixed vector $\xi_\ell$ preserves this distinctness.
+
+To express $\widehat{e(P)}(\eta)$ via transfer matrices for any $\eta = (\eta_0,\dots,\eta_{N-1}) \in \Fq^N$, initialize on the first $W$ digits $u = (a_0,\dots,a_{W-1})$:
+\[
+  \widehat{e(P)}(\eta)
+  = q^{-W} \sum_{u \in \Fq^W} \psi\!\left(-\sum_{i=0}^{W-1} \eta_i u_i\right)
+    \sum_{v \in \Fq^W} \bigl(M_{\eta_W}\cdots M_{\eta_{N-1}}\bigr)_{u,v}.
+\]
+Let $r' := \max(2r, W)$. Splitting the matrix product into its prefix of length $l_1 = r' - W$ and suffix of length $l_2 = N - r' \ge N - 2r - W$, we apply Lemma~\ref{lem:contraction} to the suffix to obtain
+\[
+  \bigl|\widehat{e(P)}(\eta)\bigr|
+  \ll_{q,\phi} \bigl\|M_{\eta_W}\cdots M_{\eta_{r'-1}}\bigr\|_\Frob \, \sigma^{N - 2r}.
+\]
+(When $2r < W$, the prefix is empty and $|\widehat{e(P)}(\eta)| \ll_{q,\phi} \sigma^N$.) Since the shifted reduced fractions $(v_0/g)_{[N]} - \xi_\ell$ have pairwise distinct first $2r$ digits, each tuple $(\eta_W,\dots,\eta_{r'-1})$ occurs at most $q^W$ times as $(v_0,g)$ varies. Applying Cauchy--Schwarz and Lemma~\ref{lem:unitarity} gives
+\[
+  \sum_{\substack{g \in \mathcal{M}_r \\ \deg v_0 < r,\, (v_0,g)=1}}
+  \bigl\|M_{\eta_W}\cdots M_{\eta_{r'-1}}\bigr\|_\Frob
+  \le q^W \cdot q^{r} \left(\sum_{\boldsymbol{\eta} \in \Fq^{l_1}} \|M_{\eta_W}\cdots M_{\eta_{r'-1}}\|_\Frob^2\right)^{1/2}
+  = q^{3W/2}\, q^r.
+\]
+Substituting into~\eqref{eq:type1-fractions} cancels $q^{-r}$ and yields~\eqref{eq:type1-local}.
+\end{proof}
+
+\subsection{Type II: four-corner differencing and two random convolution equations}
+
+\begin{proposition}[Uniform Type II estimate]\label{prop:type2-local}
+Suppose $B = P^\circ$ is nonadditive. Then there exists $c = c(q,\phi) > 0$ such that for all integers $A \ge B_0 \ge 1$ with $A + B_0 = N$, every affine additive $\ell : \Fq^N \to \R/\Z$, and $f(F) := e(P(F) + \ell(F))$,
+\begin{equation}\label{eq:type2-local}
+  C_2(A, B_0)
+  := \E_{b, b' \in \mathcal{M}_{B_0}} \left|\E_{a \in \mathcal{M}_A} f(ab)\overline{f(ab')}\right|^2
+  \ll_{q,\phi} q^{-c B_0}.
+\end{equation}
+Consequently, for any $1$-bounded sequences $(\alpha_a)_{a \in \mathcal{M}_A}$ and $(\beta_b)_{b \in \mathcal{M}_{B_0}}$,
+\[
+  \left|\E_{a \in \mathcal{M}_A,\, b \in \mathcal{M}_{B_0}} \alpha_a \beta_b f(ab)\right|
+  \le C_2(A, B_0)^{1/4} \ll_{q,\phi} q^{-(c/4)B_0}.
+\]
+\end{proposition}
+
+\begin{proof}
+The consequence follows from two applications of Cauchy--Schwarz (first in $a$, then in $(b,b')$). We assume $B_0$ is sufficiently large in terms of $q$ and $\phi$, as small $B_0$ is absorbed into the implied constant.
+
+\emph{Step 1: Two-sided low-degree differencing.}
+Let $n \ge 1$ be a parameter to be chosen with $n \le B_0/16$, and set $H_n := \Fq[T]_{<n}$. Partitioning $\mathcal{M}_A$ into cosets of $H_n$ and applying conditional Jensen's inequality gives, for any $b, b' \in \mathcal{M}_{B_0}$,
+\[
+  \left|\E_{a \in \mathcal{M}_A} f(ab)\overline{f(ab')}\right|^2
+  \le \E_{a \in \mathcal{M}_A,\, h \in H_n}
+      f(ab)\overline{f((a+h)b)}\,\overline{f(ab')}f((a+h)b').
+\]
+Averaging over $b, b' \in \mathcal{M}_{B_0}$ yields $C_2(A,B_0) \le \E_{a, h} \bigl|\E_{b \in \mathcal{M}_{B_0}} f(ab)\overline{f((a+h)b)}\bigr|^2$. Applying conditional Jensen once more on cosets of $H_n$ in $\mathcal{M}_{B_0}$ gives
+\begin{equation}\label{eq:four-corner}
+  C_2(A,B_0)
+  \le \E_{\substack{a \in \mathcal{M}_A,\, b \in \mathcal{M}_{B_0} \\ h, k \in H_n}}
+      f(ab)\overline{f((a+h)b)}\,\overline{f(a(b+k))}f((a+h)(b+k)).
+\end{equation}
+For the affine additive twist $\ell(F) = \ell(0) + \ell_0(F)$, bilinearity of $(a,b) \mapsto \ell_0(ab)$ implies
+\[
+  \ell(ab) - \ell((a+h)b) - \ell(a(b+k)) + \ell((a+h)(b+k)) = \ell_0(hk),
+\]
+which is \emph{independent of $(a,b)$} and has modulus $1$ in $e(\cdot)$. Separating the degenerate directions $h = 0$ or $k = 0$ (whose total probability is at most $2q^{-n}$), it suffices to bound uniformly over every nonzero pair $h, k \in H_n \setminus \{0\}$ the inner expectation
+\[
+  \mathcal{E}(h,k) := \left|\E_{a \in \mathcal{M}_A,\, b \in \mathcal{M}_{B_0}}
+    e\bigl(P(z) - P(z+v) - P(z+w) + P(z+v+w+hk)\bigr)\right|,
+\]
+where $z := ab$, $v := hb$, and $w := ka$.
+
+\emph{Step 2: Truncating to a short output block.}
+Because $\deg(hb) \le B_0 + n - 1$ and $\deg(hk) \le 2n - 2$, both $v$ and $hk$ vanish in every digit position $i \ge B_0 + n$. Therefore, for every window $[i, i+W]$ with $i \ge B_0 + n$, we have $z_m = (z+v)_m$ and $(z+w)_m = (z+v+w+hk)_m$ for all $m \in [i, i+W]$, so every window starting at $i \ge B_0 + n$ cancels identically from the four-corner phase regardless of how large $A$ is.
+
+Set
+\[
+  s := \lfloor B_0/4 \rfloor, \qquad t := B_0 - s, \qquad J := s + n + W + 1.
+\]
+For $n \le B_0/16$ and $B_0$ sufficiently large, we have $J \le t$ and $2n < t$. Free the $s$ digits starting at $t$ in both $a$ and $b$:
+\[
+  a = a_0 + T^t x, \qquad b = b_0 + T^t y, \qquad x, y \in \Fq[T]_{<s},
+\]
+where $a_0 \in \mathcal{M}_A$ and $b_0 \in \mathcal{M}_{B_0}$ have zero coefficients in $[t, t+s-1] = [B_0-s, B_0-1]$ (notice $t+s = B_0 \le A$, so the leading monic bits are untouched). Consider the output block $[t, t+J-1]$ of length $J$:
+\begin{itemize}[leftmargin=2em]
+  \item Its top index is $t + J - 1 = B_0 + n + W$, so every window starting below $B_0 + n$ and meeting $[t, \infty)$ is completely contained in $[t-W, t+J-1]$.
+  \item Since $\deg(hk) \le 2n - 2 < t$, $hk$ vanishes identically on $[t, t+J-1]$.
+  \item Since $2t \ge t + J$, the quadratic term $T^{2t}xy$ vanishes identically on $[t, t+J-1]$.
+  \item Since $\deg(hy), \deg(kx) \le s + n - 2 < J$, the variable parts of $(z, v, w)$ in $[t, t+J-1]$ are \emph{exactly}
+  \begin{equation}\label{eq:high-block}
+    (b_\lo x + a_\lo y) \bmod T^J, \qquad hy, \qquad kx,
+  \end{equation}
+  where $a_\lo := a_0 \bmod T^J$ and $b_\lo := b_0 \bmod T^J$. Because $J \le t$, the polynomials $a_\lo$ and $b_\lo$ are \emph{independent uniform $J$-digit strings} in $\Fq[T]_{<J}$, completely disjoint from the freed blocks $(x,y)$ and from the monic leading terms.
+  \item Windows strictly below $t$ do not depend on $(x,y)$ and contribute only a unit-modulus phase depending on $(a_0,b_0,h,k)$. Windows straddling the left edge $t$ depend on $(a_0,b_0,h,k)$ only through the four length-$W$ digit histories of $(P_1,P_2,P_3,P_4)$ on $[t-W, t-1]$, of which there are at most $q^{4W}$ possibilities.
+\end{itemize}
+Summing the absolute value of the $(x,y)$-average over all $\le q^{4W}$ fixed left-boundary histories $\mathfrak{h}$ decouples $\mathfrak{h}$ from $(a_0,b_0)$ completely. For each fixed $\mathfrak{h}$, let $G_\mathfrak{h} : (\Fq^J)^3 \to \C$ be the corresponding four-corner digital phase on the $J$-digit output block (with fixed left history $\mathfrak{h}$).
+
+\emph{Step 3: Uniform Fourier bound on $G_\mathfrak{h}$.}
+View $G_\mathfrak{h}$ as a local digital phase on the triple alphabet $\mathcal{A}_3 := \Fq^3$ with window width $W$. Its centered bulk on $\mathcal{A}_3^{(\Z)}$ is
+\[
+  \mathcal{D}(z, v, w) = B(z) - B(z+v) - B(z+w) + B(z+v+w).
+\]
+This bulk $\mathcal{D}$ is nonadditive on $\mathcal{A}_3^{(\Z)}$: holding $z$ at the witness of Lemma~\ref{lem:witness} and starting at $v = w = 0$, taking the increment $(0, a e_0, 0)$ in the second coordinate and $(0, 0, b e_j)$ in the third gives
+\[
+  \Delta_{(0,ae_0,0)} \Delta_{(0,0,be_j)} \mathcal{D}(z,0,0) = \Delta_{a e_0}\Delta_{b e_j} B(z) \ne 0.
+\]
+Lemma~\ref{lem:contraction} applies verbatim over the finite vector alphabet $\mathcal{A}_3 = \Fq^3$, yielding constants $0 < \gamma \le 1/8$ (depending only on $q,\phi$) such that uniformly over all histories $\mathfrak{h}$,
+\begin{equation}\label{eq:G-fourier}
+  \|\widehat{G_\mathfrak{h}}\|_2 = 1, \qquad
+  \|\widehat{G_\mathfrak{h}}\|_\infty \ll_{q,\phi} q^{-\gamma J}.
+\end{equation}
+
+\emph{Step 4: Two independent random convolution equations.}
+Fix a history $\mathfrak{h}$ and expand $G_\mathfrak{h}$ in the additive Fourier basis of $(\Fq^J)^3$ with frequency triple $(\lambda,\nu,\omega) \in (\Fq^J)^3$. The constant shifts from $(a_0,b_0)$ multiply each Fourier coefficient $\widehat{G_\mathfrak{h}}(\lambda,\nu,\omega)$ by a unit-modulus phase. Averaging over $(x,y) \in (\Fq[T]_{<s})^2$ in~\eqref{eq:high-block} yields
+\[
+  \E_{x,y \in \Fq^s} \psi\!\Bigl(\langle \lambda, b_\lo x + a_\lo y \rangle + \langle \nu, hy \rangle + \langle \omega, kx \rangle\Bigr)
+  = \ind\!\bigl(H_\lambda b_\lo + H_\omega k = 0\bigr)\,
+    \ind\!\bigl(H_\lambda a_\lo + H_\nu h = 0\bigr),
+\]
+where for any $u \in \Fq^J$ and $c \in \Fq^J$ (zero-padded beyond $J-1$), the $s \times J$ Hankel map $H_u : \Fq^J \to \Fq^s$ is defined by $(H_u c)_i := \sum_{j=0}^{J-1-i} u_{i+j} c_j$ ($0 \le i < s$). Taking absolute values before averaging over the independent uniform $J$-digit strings $(a_\lo, b_\lo)$ kills all translation phases and gives
+\begin{equation}\label{eq:conv-sum}
+  \mathcal{E}(h,k)
+  \le \sum_{\mathfrak{h}} \sum_{\lambda,\nu,\omega \in \Fq^J}
+      \bigl|\widehat{G_\mathfrak{h}}(\lambda,\nu,\omega)\bigr|\,
+      \Prob_{b_\lo}\!\bigl(H_\lambda b_\lo = -H_\omega k\bigr)\,
+      \Prob_{a_\lo}\!\bigl(H_\lambda a_\lo = -H_\nu h\bigr).
+\end{equation}
+
+For each $\lambda \in \Fq^J$, define $r(\lambda) := 0$ if $\lambda = 0$ and $r(\lambda) := 1 + \max\{m : \lambda_m \ne 0\} \in \{1,\dots,J\}$ otherwise. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item For $i \ge r(\lambda)$, row $i$ of $H_\lambda$ is identically zero. For $0 \le i < \min(r(\lambda), s)$, the rightmost nonzero entry of row $i$ is $\lambda_{r(\lambda)-1} \in \Fq^\times$ in column $r(\lambda) - 1 - i$. Since these pivot columns strictly decrease with $i$, $\rank_{\Fq}(H_\lambda) = \min(r(\lambda), s)$ and $\operatorname{im}(H_\lambda) = \{u \in \Fq^s : u_i = 0 \text{ for all } i \ge r(\lambda)\}$.
+  \item Consequently, the system in~\eqref{eq:conv-sum} is feasible if and only if $(H_\omega k)_i = (H_\nu h)_i = 0$ for all $r(\lambda) \le i < s$, and whenever feasible, its joint probability over $(a_\lo, b_\lo)$ is \emph{exactly} $q^{-2\min(r(\lambda), s)}$.
+  \item Fix $r \le s$. There are at most $q^r$ choices of $\lambda$ with $r(\lambda) = r$. Since $k \ne 0$ has degree $d_k < n$ and $(s-1) + d_k \le s + n - 2 < J$, the $s - r$ linear equations $\sum_{j=0}^{d_k} k_j \omega_{i+j} = 0$ ($r \le i < s$) have strictly increasing leading indices $i + d_k$ in $\omega \in \Fq^J$, so they are linearly independent over $\Fq$. Thus there are exactly $q^{J - (s - r)} = q^{r + (J - s)}$ feasible $\omega$ and, symmetrically, $q^{r + (J - s)}$ feasible $\nu$. Hence the set $\mathcal{F}_r$ of feasible triples $(\lambda,\nu,\omega)$ with $r(\lambda) = r$ has size $|\mathcal{F}_r| \le q^{3r + 2(J-s)}$.
+\end{enumerate}
+
+For each $r \le s$, bounding $\sum_{\mathcal{F}_r} |\widehat{G_\mathfrak{h}}|$ once by $|\mathcal{F}_r|\|\widehat{G_\mathfrak{h}}\|_\infty$ and once by $|\mathcal{F}_r|^{1/2}\|\widehat{G_\mathfrak{h}}\|_2$ via Cauchy--Schwarz and~\eqref{eq:G-fourier} gives
+\begin{equation}\label{eq:r-split}
+  q^{-2r} \sum_{(\lambda,\nu,\omega) \in \mathcal{F}_r} \bigl|\widehat{G_\mathfrak{h}}(\lambda,\nu,\omega)\bigr|
+  \ll_{q,\phi} \min\!\left\{ q^{r + 2(J-s) - \gamma J},\; q^{-r/2 + (J-s)} \right\}.
+\end{equation}
+For $r > s$, Cauchy--Schwarz over all $q^{3J}$ triples and~\eqref{eq:G-fourier} give
+\begin{equation}\label{eq:r-large}
+  q^{-2s} \sum_{\substack{\lambda,\nu,\omega \\ r(\lambda) > s}} \bigl|\widehat{G_\mathfrak{h}}(\lambda,\nu,\omega)\bigr|
+  \le q^{-2s + 3J/2}.
+\end{equation}
+Now choose $n := \lfloor \gamma s / 32 \rfloor$, so $J - s = n + W + 1 = \gamma s/32 + O_W(1)$, and split $0 \le r \le s$ at $r_0 := \gamma s/2$:
+\begin{itemize}[leftmargin=2em]
+  \item For $0 \le r \le \gamma s/2$: $r + 2(J-s) - \gamma J \le -\frac{7}{16}\gamma s + O_W(1)$.
+  \item For $\gamma s/2 < r \le s$: $-r/2 + (J-s) \le -\frac{7}{32}\gamma s + O_W(1)$.
+  \item For $r > s$: $-2s + \frac{3}{2}J = -\frac{1}{2}s + \frac{3}{2}(n+W+1) \le -\frac{7}{16}s + O_W(1)$ (as $\gamma \le 1/8$).
+\end{itemize}
+Summing~\eqref{eq:r-split}--\eqref{eq:r-large} over $0 \le r \le J$ and combining with the zero-direction contribution $2q^{-n} \ll q^{-\gamma s/32}$ yields $C_2(A,B_0) \ll_{q,\phi} q^{-\gamma B_0/200}$, proving~\eqref{eq:type2-local}.
+\end{proof}
+
+\subsection{Completion of Theorem~\ref{thm:grand-slam} and Corollaries~\ref{cor:single-word}--\ref{cor:affine}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grand-slam}]
+\emph{Part \textup{(a)}.} Apply Lemma~\ref{lem:vaughan} with cutoffs $U = V = \lfloor N/8 \rfloor$. Every Type I sum has modulus degree $d \le 2U \le N/4$ and coefficients bounded uniformly by $\|\alpha\|_\infty \le N$ (for $\Lambda$) or $\|\alpha\|_\infty \le \max_{\deg b = d}\tau(b) = q^{o(N)}$ (for $\mu$, by Lemma~\ref{lem:divisor}); pulling out $\|\alpha\|_\infty$ and applying Proposition~\ref{prop:type1-local} directly bounds the Type I contribution by $q^{(1-\delta_1)N+o(N)}$ with $\delta_1 = -\frac{1}{4}\log_q\sigma > 0$. Every Type II sum has shorter factor degree $B_0 > \lfloor N/8 \rfloor$, so Proposition~\ref{prop:type2-local} (with $\|\beta\|_\infty \le q^{o(N)}$ from Lemma~\ref{lem:divisor}) bounds each Type II block by $q^{N - (\gamma/800)B_0 + o(N)} \ll q^{(1-\gamma/6400)N + o(N)}$. Taking $\delta := \min\{-\frac{1}{5}\log_q\sigma,\; \gamma/8000\} > 0$ yields~\eqref{eq:grand-slam-bound}. The $2W+1$-site criterion is Lemma~\ref{lem:witness}.
+
+\emph{Part \textup{(b)}.} If $B = P^\circ$ is a group homomorphism, translation invariance yields a single homomorphism $L : \Fq \to \R/\Z$ such that $B(x) = L(\sum_{i\in\Z} x_i)$. Since $p \cdot \Fq = 0$, we have $pL = 0$. Extending the $N$ free digits of $F \in \MN$ ($N > 2W$) by zeros outside $[0, N-1]$, the sum $B(a)$ differs from $P(F) - (N-W)c$ by the omitted windows meeting the left end (a function $D_-(a_0,\dots,a_{W-1})$) and right end (a function $D_+(a_{N-W},\dots,a_{N-1})$). Since $F(1) = 1 + \sum_{i=0}^{N-1} a_i$, we obtain the exact identity
+\[
+  P(F) = (N-W)c + L\bigl(F(1) - 1\bigr) - D_-(a_0,\dots,a_{W-1}) - D_+(a_{N-W},\dots,a_{N-1}).
+\]
+The phase $e(L(F(1)-1) - D_-(F) - D_+(F))$ depends only on $F \bmod T^W(T-1)$ and the top $W$-digit jet of $F$, i.e., it is a function on the finite Hayes class group of modulus $T^W(T-1)$ and $\infty$-level $W$. On nonunits (multiples of $T$ or $T-1$), $\Lambda(F)$ is supported only on powers of $T$ and $T-1$, contributing $O_W(1)$ in degree $N$. Expanding the function on the unit Hayes group in Hayes characters $\chi$, the principal character $\chi_0$ yields the main term $q^N e((N-W)c) m_\phi$, while every nonprincipal character $\chi \ne \chi_0$ satisfies $|\sum_{\mathcal{M}_N} \Lambda(F)\chi(F)| \ll_{q,W} q^{N/2}$ by the Riemann Hypothesis for function-field $L$-functions (see e.g.~\cite{Gor18}), giving~\eqref{eq:additive-main}.
+
+To see that no additive-bulk table satisfies~\eqref{eq:grand-slam-bound} uniformly over all affine twists, choose $\ell_1(F) = -L(\sum_{i=0}^{N-1} a_i)$ to cancel the bulk linear form. Consider the function on the $2W$ boundary digits $(u,v) \in \Fq^W \times \Fq^W$ given by $e(-D_-(u) - D_+(v))\,w(u)$, where $w(u)$ is the pushforward density of the uniform measure on $(\Fq[T]/T^W(T-1))^\times$ to $U \bmod T^W$ (nonzero for all $u$ with $u_0 \ne 0$). Because this weighted function is not identically zero on $\Fq^{2W}$, its additive Fourier transform on $\Fq^{2W}$ has a nonzero coefficient at some frequency $(\eta_-, \eta_+)$. Adding the boundary twist $\ell_2(F) = -\Tr_{q/p}(\langle\eta_-, a_{<W}\rangle + \langle\eta_+, a_{\ge N-W}\rangle)/p$ yields a nonzero unit-class mean $m_{\phi+\ell_1+\ell_2} \ne 0$, hence a main term of order $q^N$ in~\eqref{eq:additive-main}.
+
+For $\mu$, for any affine additive twist $\ell$, the boundary factor $e(-D_- - D_+)$ depends only on $2W$ fixed digits and hence is a finite linear combination of at most $q^{2W}$ additive characters. By the uniform linear M\"obius estimate of Bienvenu--L\^e~\cite[Theorem~1]{BL18} (valid for every fixed $q$, including $q = 2$, after removing the leading monic constraint by finite Fourier expansion), each linear twist saves $q^{(3/4+\varepsilon)N}$, yielding the stated bound.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:single-word}--\ref{cor:affine}]
+\emph{Corollary~\ref{cor:single-word}.} Let $u = (u_0,\dots,u_{w-1}) \in \Fq^w$ and $\phi = \alpha \ind_{\{u\}}$, $\alpha \ne 0 \pmod 1$.
+\begin{itemize}[leftmargin=2em]
+  \item If $w \ge 2$: pick $a, b \in \Fq \setminus \{0\}$, set $j = w - 1$, and define $z \in \Fq^{(\Z)}$ supported on $[0, w-1]$ by $z_i = u_i$ for $0 \le i \le w-1$. Only the single window $[0, w-1]$ contains both $0$ and $w-1$. Modifying $z$ at $0$ by $a$ and/or at $w-1$ by $b$ yields four strings of which \emph{only} $z$ itself matches $u$ on $[0, w-1]$ (this works identically even if $u = 0^w$, since centering subtracts a constant from every window and leaves second differences unchanged). Thus $\Delta_{ae_0}\Delta_{be_{w-1}} P^\circ(z) = \alpha \ne 0$, so $P^\circ$ is nonadditive.
+  \item If $w = 1$: the centered single-digit function $x \mapsto \alpha(\ind_{x=u_0} - \ind_{0=u_0})$ takes exactly two values: one on the singleton $\{u_0\}$ and the other on $\Fq \setminus \{u_0\}$. Since the nonempty fibers of any group homomorphism $\Fq \to \R/\Z$ have equal size, this can be additive only if $q - 1 = 1$, i.e., $q = 2$, in which case additivity holds precisely when $2\alpha \equiv 0 \pmod 1$.
+\end{itemize}
+In all nonresonant cases, applying~\eqref{eq:grand-slam-bound} to the $m - 1$ nontrivial characters $e((r/m)K_u(F))$ ($1 \le r < m$) and removing proper prime powers (which contribute $O_q(N^2 q^{N/2})$ to $\sum_{\MN} \Lambda$) gives equidistribution modulo $m$ on $\IN(\Fq)$ with error $O_{q,u,m}(q^{(1-\delta)N}/N)$. For $q = 2, w = 1, \alpha = 1/2$, every monic irreducible $P$ of degree $N \ge 2$ satisfies $P(1) = 1$, so $H(P) \equiv P(1) - 1 = 0 \pmod 2$; the only monic prime power of degree $N \ge 2$ with odd nonleading Hamming weight is $(T+1)^N$, whence $\sum_{\MN(\Ft)} \Lambda(F)(-1)^{H(F)} = 2^N - 2$.
+
+\emph{Corollary~\ref{cor:joint-words}.} By finite Fourier inversion on $(\Z/m\Z)^r$, joint equidistribution holds if and only if $\sum_{\IN} e(\sum_{j=1}^r (t_j/m)K_{u_j}(P)) = o(\#\IN)$ for every nonzero $\mathbf{t} \in (\Z/m\Z)^r$. Write $\sum_{j=1}^r (t_j/m)K_{u_j}(F) = P_{\phi_{\mathbf{t}}}(F) + R_{\mathbf{t}}(a_{N-W},\dots,a_{N-1})$. If $P_{\phi_{\mathbf{t}}}^\circ$ is nonadditive, expanding $e(R_{\mathbf{t}})$ in the at most $q^W$ additive characters on the top $W$ digits and applying Theorem~\ref{thm:grand-slam}\textup{(a)} gives exponential cancellation; if $P_{\phi_{\mathbf{t}}}^\circ$ is additive, absorbing $R_{\mathbf{t}}(V)$ into the top-$W$-digit factor in~\eqref{eq:additive-main} yields the exact vanishing criterion
+\[
+  \E_{U,V}\, e\bigl(L(U(1)-1) - D_-(U) - D_+(V) + R_{\mathbf{t}}(V)\bigr) = 0.
+\]
+
+\emph{Corollary~\ref{cor:affine}.} Let $r := a d$ be the $\Fp$-codimension of $\mathcal{V} \subset \Fq^N \cong \Fp^{aN}$, so $[\Fq^N : \mathcal{V}] = p^r = q^d$. The indicator $\ind_{\mathcal{V}}$ has normalized Fourier transform supported on the $p^r$-element annihilator of $\mathcal{V}$, with every nonzero Fourier coefficient of modulus $p^{-r} = q^{-d}$, whence $\|\ind_{\mathcal{V}}\|_{\mathcal{A}} = 1$. Expanding $\ind_{\mathcal{V}}$ in additive characters and applying~\eqref{eq:grand-slam-bound} yields $|\sum_{F \in \mathcal{V}} w(F)e(P(F))| \le \sup_\ell |\sum_{\MN} w(F)e(P(F)+\ell(F))| \ll q^{(1-\delta)N} \le q^{N-d-\varepsilon N}$ whenever $d \le (\delta - \varepsilon)N$.
+\end{proof}
+
+%======================================================================
+\section{All-Characteristic \texorpdfstring{$q^{7N/8}$}{q\string^(7N/8)} Quadratic Digital Bands}\label{sec:quad}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:quad-78}. Fix $q = p^a$ ($p \ge 2$) and $Q(F) = \sum_{r=0}^C c_r \sum_{i=0}^{N-1-r} a_i a_{i+r}$ with nonzero symmetric Laurent symbol
+\[
+  S(z) := 2c_0 + \sum_{r=1}^C c_r(z^r + z^{-r}) \in \Fq[z,z^{-1}] \setminus \{0\}.
+\]
+For any polynomial $b(z) = \sum_{j=0}^B b_j z^j \in \Fq[z]$, put $R_b(z) := b(z)b(z^{-1}) \in \Fq[z,z^{-1}]$. Notice that $R_b$ is symmetric ($R_b(z^{-1}) = R_b(z)$) and its $m$-th Laurent coefficient is the lag autocorrelation $\sum_j b_j b_{j+|m|}$.
+
+\subsection{Polarization and the reciprocal-product kernel count}
+
+\begin{lemma}[Quadratic Gauss bound for banded Toeplitz forms]\label{lem:gauss-toeplitz}
+Let $b \in \mathcal{M}_B(\Fq)$ (resp.\ $b_1, b_2 \in \mathcal{M}_B(\Fq)$) and $A = N - B$. For $a \in \Fq[T]_{<A}$, the bilinear polarization $B_b(a, a') := Q(ab + a'b) - Q(ab) - Q(a'b)$ (resp.\ $B_{b_1,b_2}(a,a')$ for $Q(ab_1) - Q(ab_2)$) has $A \times A$ symmetric Toeplitz matrix $T_A(U)$ over $\Fq$ with Laurent symbol
+\[
+  U(z) = S(z) R_b(z) \qquad (\text{resp.\ } U(z) = S(z)\bigl(R_{b_1}(z) - R_{b_2}(z)\bigr)).
+\]
+Uniformly over every affine additive $\ell : \Fq^N \to \R/\Z$,
+\[
+  \left|\E_{a \in \mathcal{M}_A} \psi\bigl(Q(ab)\bigr)\,e\bigl(\ell(ab)\bigr)\right|
+  \le q^{-\frac{1}{2}\rank T_A(SR_b)},
+\]
+and likewise for $Q(ab_1) - Q(ab_2)$ with $T_A(S(R_{b_1}-R_{b_2}))$.
+\end{lemma}
+
+\begin{proof}
+Expanding $Q(ab + a'b) - Q(ab) - Q(a'b)$ by coefficient convolution shows that the coefficient of $a_i a'_j$ is
+\[
+  2c_0 \sum_m b_m b_{m + |i-j|} + \sum_{r=1}^C c_r \sum_m \bigl(b_m b_{m + i - j - r} + b_m b_{m + i - j + r}\bigr),
+\]
+which is precisely the $(i-j)$-th Laurent coefficient of $S(z)R_b(z)$. (In characteristic $2$, $2c_0 = 0$, the diagonal entries vanish, and $T_A(U)$ is alternating Toeplitz.) Writing $a = T^A + x$ ($x \in \Fq[T]_{<A}$) and $v := (T^A b)_{<N}$, squaring the expectation over $x$, substituting $x' = x + h$ ($h \in \Fq[T]_{<A}$), and letting $B_Q$ be the bilinear polarization of $Q$ on $\Fq^N$, we have
+\[
+  Q\bigl((a+h)b\bigr) - Q(ab) = B_Q(xb, hb) + B_Q(v, hb) + Q(hb).
+\]
+Hence
+\begin{align*}
+  \left|\E_{a \in \mathcal{M}_A} \psi\bigl(Q(ab)\bigr)\,e\bigl(\ell(ab)\bigr)\right|^2
+  &= \E_{h \in \Fq^A} \psi\bigl(Q(hb) + B_Q(v, hb)\bigr)\,e\bigl(\ell_0(hb)\bigr)\,
+     \E_{x \in \Fq^A} \psi\bigl(x^\top T_A(U) h\bigr) \\
+  &\le q^{-\rank T_A(U)},
+\end{align*}
+since the inner average over $x$ is $\ind(T_A(U) h = 0)$ and every outer factor has modulus $1$. The difference $Q(ab_1)-Q(ab_2)$ is identical, with $B_Q(v_1,hb_1)-B_Q(v_2,hb_2)$.
+\end{proof}
+
+\begin{proposition}[Reciprocal-product central-zero-gap kernel bound]\label{prop:kernel-count}
+Fix $b_1 \in \mathcal{M}_B(\Fq)$, $A \ge 1$, and $U(z) = S(z)(R_{b_1}(z) - R_{b_2}(z))$ for $b_2 \in \mathcal{M}_B(\Fq)$. Write $l(b_2) := \dim_{\Fq} \ker T_A(U)$. Then
+\begin{equation}\label{eq:kernel-count}
+  \sum_{\substack{b_2 \in \mathcal{M}_B \\ U \ne 0}} q^{l(b_2)/2}
+  \le q^{B + o_q(N)},
+\end{equation}
+and the number of exceptional $b_2 \in \mathcal{M}_B$ with $R_{b_2} = R_{b_1}$ is at most $q^{o_q(N)}$. The identical bound holds for $\sum_{b \in \mathcal{M}_B} q^{\dim\ker T_A(SR_b)/2} \le q^{B + o_q(N)}$.
+\end{proposition}
+
+\begin{proof}
+Set $E := B + C$, so $U(z)$ is supported on $[-E, E]$ and $z^E U(z) \in \Fq[z]$ is symmetric of degree $\le 2E$. Let $\rev : \Fq^A \to \Fq^A$ denote coordinate reversal $(x_0,\dots,x_{A-1}) \mapsto (x_{A-1},\dots,x_0)$. Because $T_A(U)$ is symmetric Toeplitz, $\rev$ commutes with $T_A(U)$ and therefore preserves $K := \ker T_A(U)$.
+\begin{itemize}[leftmargin=2em]
+  \item In odd characteristic, $\rev^2 = I$ decomposes $K = K_+ \oplus K_-$ into $+1$ (reciprocal) and $-1$ (antireciprocal) eigenspaces, so $\max(\dim K_+, \dim K_-) \ge l(b_2)/2$.
+  \item In characteristic $2$, $(\rev - I)^2 = \rev^2 - I = 0$ on $K$, so $\operatorname{im}(\rev - I) \subseteq \ker(\rev - I)$ and by rank--nullity $\dim \ker(\rev - I) \ge l(b_2)/2$.
+\end{itemize}
+In every characteristic, $q^{l(b_2)/2} \le 1 + \#\{x \in K \setminus \{0\} : \rev(x) = \pm x\}$. Summing the $1$ over $b_2 \in \mathcal{M}_B$ contributes $q^B$. It remains to count pairs $(b_2, x)$ with $U \ne 0$ and $x \in K \setminus \{0\}$ satisfying $\rev(x) = \epsilon x$ ($\epsilon \in \{+1, -1\}$).
+
+Form the nonzero polynomial
+\[
+  Y(z) := z^E U(z) x(z) \in \Fq[z]
+\]
+of degree $< 2E + A$, where $x(z) = \sum_{j=0}^{A-1} x_j z^j$ (including vectors with zero end coefficients). By definition of $T_A(U)x = 0$, all $A$ middle coefficients of $Y(z)$ at degrees $E, E+1, \dots, E+A-1$ vanish identically. Furthermore, since $z^E U(z)$ is palindromic of padded length $2E+1$ and $x(z)$ is $\epsilon$-palindromic of padded length $A$, the polynomial $Y(z)$ is $\epsilon$-palindromic of padded length $2E+A$: its top $E$ coefficients are completely determined by its bottom $E$ coefficients and $\epsilon$. Hence there are at most $2q^E = O_{q,C}(q^B)$ possibilities for the nonzero polynomial $Y(z)$.
+
+Given a nonzero $Y(z)$ of degree $< 2E + A = N + B + 2C \le 2N + 2C$, the polynomial $x(z)$ divides $Y(z)$ in $\Fq[z]$, so by Lemma~\ref{lem:divisor} there are at most $(q-1)\tau(Y) = q^{o_q(N)}$ choices for $x(z)$. Once $Y$ and $x$ are fixed, $U(z) = Y(z)/(z^E x(z))$ is uniquely determined, and since $S(z) \ne 0$, $R_{b_2}(z) = R_{b_1}(z) - U(z)/S(z)$ is uniquely determined. Finally, $b_2(z)$ is a monic divisor of $z^B R_{b_2}(z) = b_2(z) b_2^*(z) \ne 0$, which by Lemma~\ref{lem:divisor} has at most $\tau(z^B R_{b_2}) = q^{o_q(N)}$ monic divisors. (The same divisor bound shows that $R_{b_2} = R_{b_1}$ has at most $q^{o_q(N)}$ solutions $b_2$.) Multiplying yields~\eqref{eq:kernel-count}. The single-symbol bound for $SR_b$ is identical (dropping $b_1$).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:quad-78}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quad-78}]
+\emph{Unrestricted bound~\eqref{eq:quad-78}.} Apply Lemma~\ref{lem:vaughan} with cutoffs $U = V = \lfloor N/4 \rfloor$.
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Type I} ($B \le N/2$, $A = N - B \ge N/2$): By Lemmas~\ref{lem:divisor}, \ref{lem:gauss-toeplitz}, and Proposition~\ref{prop:kernel-count},
+  \begin{align*}
+    \left|\sum_{b \in \mathcal{M}_B} \alpha_b \sum_{a \in \mathcal{M}_A} \psi(Q(ab)) e(\ell(ab))\right|
+    &\le q^{o(N)} q^A \sum_{b \in \mathcal{M}_B} q^{-\frac{1}{2}(A - l(b))} \\
+    &= q^{A/2 + o(N)} \sum_{b \in \mathcal{M}_B} q^{l(b)/2}
+    \le q^{N - A/2 + o(N)} \le q^{3N/4 + o(N)}.
+  \end{align*}
+  \item \emph{Type II} ($A + B = N$, $A \ge B > N/4 - 1$): Applying Cauchy--Schwarz in $a \in \mathcal{M}_A$, Lemmas~\ref{lem:divisor} and~\ref{lem:gauss-toeplitz}, and Proposition~\ref{prop:kernel-count} gives
+  \begin{align*}
+    &\left|\sum_{a \in \mathcal{M}_A,\, b \in \mathcal{M}_B} \alpha_a \beta_b \psi(Q(ab)) e(\ell(ab))\right|^2 \\
+    &\qquad\le q^{A + o(N)} \sum_{b_1, b_2 \in \mathcal{M}_B} \left|\sum_{a \in \mathcal{M}_A} \psi\bigl(Q(ab_1)-Q(ab_2)\bigr)\,e\bigl(\ell_0(a(b_1-b_2))\bigr)\right| \\
+    &\qquad\le q^{A + o(N)} \left(q^{B + A + o(N)} + q^{A/2} \sum_{b_1 \in \mathcal{M}_B} \sum_{\substack{b_2 \in \mathcal{M}_B \\ U \ne 0}} q^{l(b_2)/2}\right) \\
+    &\qquad\le q^{2N + o(N)} \bigl(q^{-B} + q^{-A/2}\bigr).
+  \end{align*}
+  Taking square roots yields $q^{N + o(N)}(q^{-B/2} + q^{-A/4}) \le q^{7N/8 + o(N)}$ since $B \ge N/4 - 1$ and $A \ge N/2$.
+\end{itemize}
+This proves~\eqref{eq:quad-78}.
+
+\emph{AP and short-interval bound~\eqref{eq:quad-ap}.} Let $\mathcal{A}$ be either a short interval prescribing the top $d$ free digits or a unit arithmetic progression $F \equiv r_0 \pmod M$ ($\deg M = d$, $(r_0,M)=1$), with $d \le (1/6 - \varepsilon)N$. Apply Lemma~\ref{lem:vaughan} with cutoffs $U = V = \lfloor N/4 \rfloor$.
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Type I}: Expanding $\ind_{\mathcal{A}}$ in affine additive characters (which has $\|\ind_{\mathcal{A}}\|_{\mathcal{A}} = 1$) and using the Type I bound above yields $q^{3N/4 + o(N)} = q^{N - d - (1/4 - d/N)N + o(N)}$, which saves exponentially whenever $d < N/4$.
+  \item \emph{Type II} ($A \ge B \ge N/4 - 1$): Group the eligible $b \in \mathcal{M}_B$ into compatibility classes $\bar{b}$ according to their top $d$ free digits (short interval) or residue class modulo $M$ (unit AP, with $(b,M)=1$). There are at most $q^d$ classes (exactly $\varphi(M)$ in the unit AP case), each containing $q^{B-d}$ monic polynomials $b \in \mathcal{C}_{\bar{b}}$. For every $b \in \mathcal{C}_{\bar{b}}$, the condition $ab \in \mathcal{A}$ confines $a \in \mathcal{M}_A$ to one common affine subspace $\mathcal{A}_{\bar{b}}$ of dimension $A' := A - d$. Applying Cauchy--Schwarz first over the $\le q^d$ classes $\bar{b}$ and then over $a \in \mathcal{A}_{\bar{b}}$ gives
+  \[
+    |S_{\mathrm{II}}|^2
+    \le q^{d + A' + o(N)} \sum_{\bar{b}} \sum_{b_1, b_2 \in \mathcal{C}_{\bar{b}}}
+        \left|\sum_{a \in \mathcal{A}_{\bar{b}}} \psi\bigl(Q(ab_1) - Q(ab_2)\bigr)\right|.
+  \]
+  Since $d + A' = A$, the exceptional pairs ($R_{b_1} = R_{b_2}$, at most $q^{B-d+o(N)}$ per class) contribute at most $q^{A + o(N)} \cdot q^d \cdot q^{B-d+o(N)} \cdot q^{A'} = q^{2N - (B+d) + o(N)}$. For the nonexceptional pairs ($U \ne 0$):
+  \begin{enumerate}[label=(\roman*)]
+    \item For a short interval, the free digits of $a \in \mathcal{A}_{\bar{b}}$ are its bottom $A'$ coefficients, so Lemma~\ref{lem:gauss-toeplitz} and Proposition~\ref{prop:kernel-count} at size $A'$ give $\sum_{b_2 \in \mathcal{C}_{\bar{b}},\, U \ne 0} q^{l(b_2)/2} \le q^{B+o(N)}$ for each $b_1 \in \mathcal{C}_{\bar{b}}$.
+    \item For a unit AP modulo $M$, write $a = a_0 + M x$ ($\deg x < A'$). Removing powers of $T$ from $M$ leaves $M_0$ of degree $d_0 \le d$ with $M_0(0) \ne 0$, and the polar symbol on $x$ gains the factor $R_M(z) = R_{M_0}(z)$ (since $R_T(z) = 1$). The width bound becomes $E' = B + C + d_0$. If $d_0 = 0$, Proposition~\ref{prop:kernel-count} applies unchanged; if $d_0 = 1$, $q^{E'} = O_{q,C}(q^B)$ already holds with no codimension needed. For $d_0 \ge 2$, the $\epsilon$-palindromic zero-gap polynomial $Y(z) = z^{E'} S(z) R_{M_0}(z)(R_{b_1}(z) - R_{b_2}(z))x(z)$ of padded length $L = 2E' + A'$ must be divisible by $z^{d_0} R_{M_0}(z) = M_0(z) M_0^*(z)$ (of degree $2d_0$). Write $Y(z) = u(z) + \epsilon z^{L-1} u(1/z)$ with $\deg u < E'$, and consider $\Phi : \Fq[z]_{<E'} \to R := \Fq[z]/(M_0 M_0^*)$ defined by $\Phi(u) := u(z) + \epsilon z^{L-1} u(1/z) \bmod M_0 M_0^*$. Because $B \ge N/4 > d_0$ we have $E' \ge 2d_0$, so $\pi : \Fq[z]_{<E'} \twoheadrightarrow R$ is surjective. Since $M_0(0) \ne 0$, $z$ is invertible in $R$ and $M_0 M_0^*$ is self-reciprocal, so $\iota(g)(z) := z^{L-1} g(1/z) \bmod M_0 M_0^*$ is a linear involution on $R$ with $\Phi = (I + \epsilon \iota) \circ \pi$ and $\rank(\Phi) = \rank(I + \epsilon \iota)$. Let $m_0 := \lfloor (L-1)/2 \rfloor$ and set $h_r(z) := z^{m_0 - r} + \epsilon z^{L - 1 - (m_0 - r)} = (I + \epsilon\iota)(z^{m_0 - r})$ for $1 \le r \le d_0 - 1$. Their $2(d_0 - 1)$ occupied exponents are pairwise distinct and span an interval of length at most $2d_0 - 1$ (specifically $[m_0-d_0+1,\, L-1-(m_0-d_0+1)]$, of degree at most $2d_0 - 1$ after factoring out $z^{m_0-d_0+1}$). Since $z$ is a unit modulo $M_0 M_0^*$ of degree $2d_0$, no nontrivial linear combination of $h_1,\dots,h_{d_0-1}$ is divisible by $M_0 M_0^*$, proving $\rank(\Phi) \ge d_0 - 1$. Thus there are at most $2q^{E' - (d_0 - 1)} = O_{q,C}(q^B)$ choices for $Y(z)$, so $\sum_{b_2 \in \mathcal{C}_{\bar{b}},\, U \ne 0} q^{l(b_2)/2} \le q^{B+o(N)}$ again holds for every $b_1 \in \mathcal{C}_{\bar{b}}$.
+  \end{enumerate}
+  Summing over the $q^B$ total choices of $b_1$ (across all classes $\bar{b}$) bounds the nonexceptional contribution to $|S_{\mathrm{II}}|^2$ by $q^{A + o(N)} \cdot q^B \cdot q^{A'/2} \cdot q^{B + o(N)} = q^{2N - (A+d)/2 + o(N)}$. Taking square roots yields
+  \[
+    |S_{\mathrm{II}}|
+    \le q^{N + o(N)} \bigl(q^{-(B+d)/2} + q^{-(A+d)/4}\bigr)
+    = q^{N - d + o(N)} \bigl(q^{-(B-d)/2} + q^{-(A - 3d)/4}\bigr).
+  \]
+  Since $B \ge N/4 - 1$ and $A \ge N/2$, this saves exponentially relative to $q^{N-d}$ whenever $d < B$ and $3d < A$, i.e., for every $d \le (1/6 - \varepsilon)N$.
+\end{itemize}
+\end{proof}
+
+%======================================================================
+\section{Macroscopic Bandwidth and All-Degree Multilinear Bands}\label{sec:macro}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:macro}. Fix $q = p^a$ ($p \ge 2$) and $k \ge 2$, and let $P_k(F) = \sum_{\mathbf{d}\in\mathcal{S}} c_{\mathbf{d}} \sum_{i=0}^{N-1-d_{k-1}} a_i a_{i+d_1}\cdots a_{i+d_{k-1}}$ be a nonzero degree-$k$ multilinear band of bandwidth $W = \max_{\mathbf{d}\in\mathcal{S}} d_{k-1} < N$, with $\ell = N - W$.
+
+\subsection{Analytic rank, permutation filters, and aligned lower-triangular bias}
+Recall that for a $d$-linear form $\mathcal{F} : V_1 \times \dots \times V_d \to \Fq$ ($d \ge 2$) on finite-dimensional $\Fq$-vector spaces, its \emph{bias} and \emph{analytic rank} are
+\[
+  \bias(\mathcal{F}) := \E_{x_1,\dots,x_d} \psi\bigl(\mathcal{F}(x_1,\dots,x_d)\bigr) \in (0, 1], \qquad
+  \arank(\mathcal{F}) := -\log_q \bias(\mathcal{F}).
+\]
+(Note that $\bias(\mathcal{F}) > 0$ for every $d \ge 2$ since $\E_{x_1}\psi(\mathcal{F}(x_1,x_2,\dots,x_d)) \in \{0,1\}$ is nonzero at $x_2 = \dots = x_d = 0$.) By Lovett~\cite[Lemma~2.1 and Theorem~1.6]{Lov19}, valid over every finite field $\Fq$ (including $p = 2$), analytic rank satisfies restriction monotonicity ($\arank(\mathcal{F}|_{W_1\times\dots\times W_d}) \le \arank(\mathcal{F})$ for linear maps $W_i \to V_i$) and exact subadditivity:
+\begin{equation}\label{eq:lovett}
+  \arank(\mathcal{F}_1 + \mathcal{F}_2) \le \arank(\mathcal{F}_1) + \arank(\mathcal{F}_2).
+\end{equation}
+
+Extending each $y_j \in \Fq[T]_{<N}$ by zero outside indices $[0, N-1]$, the $k$-linear polarization $\mathcal{T} : (\Fq[T]_{<N})^k \to \Fq$ of $P_k$ takes the form
+\[
+  \mathcal{T}(y_1,\dots,y_k)
+  = \sum_{\mathbf{d} \in \mathcal{S}} c_{\mathbf{d}} \sum_{\sigma \in S_k}
+    \sum_{r \in \Z} \prod_{j=1}^k (y_j)_{r + d_{\sigma(j)-1}},
+\]
+where $d_0 := 0$ and $\sigma \in S_k$ permutes $\{1,\dots,k\}$ (so $\{d_{\sigma(1)-1},\dots,d_{\sigma(k)-1}\} = \{0,d_1,\dots,d_{k-1}\}$, and only $0 \le r \le N-1-d_{k-1}$ can be nonzero). Crucially, because $0 = d_0 < d_1 < \dots < d_{k-1}$ are \emph{strictly increasing}, all $k!$ permutations $\sigma \in S_k$ produce $k!$ \emph{distinct} ordered offset tuples $(d_{\sigma(1)-1},\dots,d_{\sigma(k)-1})$, each appearing with coefficient $c_{\mathbf{d}} \ne 0$ (no factor of $k!$ occurs, even when $p \mid k!$).
+
+\begin{lemma}[Aligned lower-triangular bias bound]\label{lem:tri-bias}
+Let $\widetilde{\mathcal{T}}(y_1,\dots,y_k) = \sum_{\mathbf{v}} \gamma_{\mathbf{v}} \sum_{r \in \Z} \prod_{j=1}^k (y_j)_{r+v_j}$ (with inputs zero-extended outside $[0,N-1]$) be a nonzero translation-invariant $k$-linear form on $(\Fq[T]_{<N})^k$ whose offset tuples $\mathbf{v} = (0, v_2,\dots,v_k)$ (normalized with $v_1 = 0$) all have span $\max_j v_j - \min_j v_j \le \widetilde{W}$. Let $\mathbf{v}^* = (0, v_2^*,\dots,v_k^*)$ be the lexicographically maximal tuple with $\gamma_{\mathbf{v}^*} \ne 0$, and put $w_j := v_j^* - \min_i v_i^* \in [0, \widetilde{W}]$. For any $m \ge 1$ with $\widetilde{W} + m \le N$, restrict each $y_j$ to the $m$-dimensional block $T^{w_j} Z_j$ ($Z_j \in \Fq^m$). Then
+\[
+  \bias\!\left(\widetilde{\mathcal{T}}\big|_{\prod_j T^{w_j}\Fq^m}\right) \le \beta_{q,k}^m,
+  \qquad \beta_{q,k} = 1 - (1 - q^{-1})^{k-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Evaluating $\widetilde{\mathcal{T}}(T^{w_1}Z_1,\dots,T^{w_k}Z_k)$ and setting $t = r - w_1$, the coordinate index of $Z_j$ is $t + (v_j - v_j^*)$ (with $Z_{j,s} := 0$ outside $[0, m-1]$). Fix $Z_3,\dots,Z_k \in \Fq^m$ and let $M = M(Z_3,\dots,Z_k)$ be the $m \times m$ bilinear matrix coupling $Z_1$ (rows $t$) and $Z_2$ (columns $u$). By lexicographic maximality of $\mathbf{v}^*$, every nonzero tuple $\mathbf{v}$ satisfies $v_2 - v_2^* \le 0$, so $M_{t,u} = 0$ for all $u > t$: the matrix $M$ is \emph{lower-triangular}. Its rank is therefore at least $\sum_{t=0}^{m-1} I_t$, where $I_t := \ind(M_{t,t} \ne 0)$, whence
+\[
+  \bias\!\left(\widetilde{\mathcal{T}}\big|_{\prod_j T^{w_j}\Fq^m}\right)
+  = \E_{Z_3,\dots,Z_k}\bigl[q^{-\rank M}\bigr]
+  \le \E_{Z_3,\dots,Z_k}\!\left[\prod_{t=0}^{m-1} q^{-I_t}\right].
+\]
+When $k = 2$, $M_{t,t} = \gamma_{\mathbf{v}^*} \ne 0$ for all $t$, giving $q^{-m} = \beta_{q,2}^m$ immediately. For $k \ge 3$, put $\beta_r := 1 - (1 - q^{-1})^r$ for $r \ge 1$, so that $\beta_1 = q^{-1}$, $\beta_{k-1} = \beta_{q,k}$, and $(1 - q^{-1})\beta_r + q^{-1} = \beta_{r+1}$. For each $2 \le j \le k$ and $0 \le t < m$, define the polynomial $C_t^{(j)}(Z_{j+1},\dots,Z_k)$ by retaining only tuples agreeing with $\mathbf{v}^*$ on coordinates $2,\dots,j$:
+\[
+  C_t^{(j)}(Z_{j+1},\dots,Z_k)
+  := \sum_{\substack{\mathbf{v}:\, v_i = v_i^* \\ (2 \le i \le j)}}
+     \gamma_{\mathbf{v}} \prod_{i=j+1}^k Z_{i,\, t + v_i - v_i^*},
+  \qquad J_t^{(j)} := \ind\bigl(C_t^{(j)} \ne 0\bigr).
+\]
+Thus $C_t^{(2)} = M_{t,t}$ ($J_t^{(2)} = I_t$) and $C_t^{(k)} \equiv \gamma_{\mathbf{v}^*} \ne 0$ ($J_t^{(k)} \equiv 1$). For each $j \in \{3,\dots,k\}$, lexicographic maximality of $\mathbf{v}^*$ ensures that every tuple $\mathbf{v}$ appearing in $C_t^{(j-1)}$ satisfies $v_j \le v_j^*$, with equality precisely for the tuples in $C_t^{(j)}$. Consequently, conditioned on all of $Z_{j+1},\dots,Z_k$ and on $Z_{j,<t} := (Z_{j,0},\dots,Z_{j,t-1})$, the quantity $C_t^{(j-1)}$ is an affine linear function $C_t^{(j)} Z_{j,t} + R_t^{(j)}(Z_{j,<t}, Z_{j+1},\dots,Z_k)$ of the single fresh uniform variable $Z_{j,t} \in \Fq$, while $J_0^{(j-1)},\dots,J_{t-1}^{(j-1)}$ depend only on $(Z_{j,<t}, Z_{j+1},\dots,Z_k)$. Whenever $J_t^{(j)} = 1$ (so $C_t^{(j)} \ne 0$), $C_t^{(j-1)}$ is nonzero with probability $1 - q^{-1}$ over $Z_{j,t}$, giving
+\[
+  \E\bigl[\beta_{j-2}^{J_t^{(j-1)}} \mid Z_{j+1},\dots,Z_k,\, Z_{j,<t}\bigr]
+  = (1 - q^{-1})\beta_{j-2} + q^{-1} = \beta_{j-1} = \beta_{j-1}^{J_t^{(j)}};
+\]
+when $J_t^{(j)} = 0$, the left-hand side is trivially $\le 1 = \beta_{j-1}^{J_t^{(j)}}$. Telescoping the conditional expectations backwards over $t = m-1,\dots,0$ yields
+\[
+  \E_{Z_j}\!\left[\prod_{t=0}^{m-1} \beta_{j-2}^{J_t^{(j-1)}} \,\middle|\, Z_{j+1},\dots,Z_k\right]
+  \le \prod_{t=0}^{m-1} \beta_{j-1}^{J_t^{(j)}}.
+\]
+Iterating over $j = 3, 4, \dots, k$ gives $\E_{Z_3,\dots,Z_k}[\prod_{t=0}^{m-1} q^{-I_t}] \le \prod_{t=0}^{m-1} \beta_{k-1}^{J_t^{(k)}} = \beta_{q,k}^m$.
+\end{proof}
+
+\begin{lemma}[Square-root polynomial-product density transfer]\label{lem:density-transfer}
+Let $\widetilde{\mathcal{T}}$ and $w_1,\dots,w_k$ be as in Lemma~\ref{lem:tri-bias}, and let $n \ge 1$ satisfy $\widetilde{W} + 2n - 1 \le N$. Let $A_1,\dots,A_k, B_1,\dots,B_k$ be independent uniform polynomials in $\Fq[T]_{<n}$, and set $Y_j := T^{w_j} A_j B_j$ ($m := 2n - 1$). Then
+\begin{equation}\label{eq:density-transfer}
+  \left|\E_{A_1,\dots,B_k} \psi\bigl(\widetilde{\mathcal{T}}(Y_1,\dots,Y_k)\bigr)\right|
+  \ll_{q,k} q^{-n} + n^{3k/2}\,\beta_{q,k}^{m/2}
+  \ll_{q,k} n^{3k/2}\, q^{-g_{q,k} n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each $A_j B_j$ has probability $2q^{-n} - q^{-2n} \le 2q^{-n}$ of being $0$, so removing the event $\{A_j B_j = 0 \text{ for some } j\}$ costs at most $2k q^{-n}$. On $\Fq^m \setminus \{0\}$, let $f^\circ(y) := q^m \Prob(A_1 B_1 = y)\ind_{y \ne 0}$. For every nonzero $y \in \Fq[T]_{<m}$, the number of factorizations $y = A B$ with $\deg A, \deg B < n$ is at most $(q-1)\tau(y)$, so by Lemma~\ref{lem:divisor},
+\[
+  \|f^\circ\|_{L^2(\Fq^m)}^2
+  = q^m \sum_{y \ne 0} \Prob(A_1 B_1 = y)^2
+  \le q^{2n-1} q^{-4n} (q-1)^2 \sum_{d < 2n-1} (q-1) q^d \binom{d+3}{3}
+  \ll_q n^3.
+\]
+For any fixed $Z_3,\dots,Z_k \in \Fq^m$ with bilinear matrix $M = M(Z_3,\dots,Z_k)$, the normalized kernel $K_{x,y} = q^{-m}\psi(x^\top M y)$ satisfies $(K^*K)_{y,y'} = q^{-m}\ind(M(y'-y)=0)$ and therefore has operator norm $\|K\|_{L^2 \to L^2} = q^{-\frac{1}{2}\rank M}$ on $L^2(\Fq^m)$ with uniform measure. Hence
+\[
+  \left|\E_{x,y \in \Fq^m} f^\circ(x) f^\circ(y) \psi(x^\top M y)\right|
+  \le q^{-\frac{1}{2}\rank M} \|f^\circ\|_{L^2}^2.
+\]
+Averaging over $Z_3,\dots,Z_k$ with density $\prod_{j=3}^k f^\circ(Z_j)$ and applying Cauchy--Schwarz once together with Lemma~\ref{lem:tri-bias} gives
+\[
+  \|f^\circ\|_{L^2}^2 \cdot \E_{Z_3,\dots,Z_k}\!\left[\Bigl(\prod_{j=3}^k f^\circ(Z_j)\Bigr) q^{-\frac{1}{2}\rank M}\right]
+  \le \|f^\circ\|_{L^2}^k \left(\E_{Z_3,\dots,Z_k}\bigl[q^{-\rank M}\bigr]\right)^{1/2}
+  \ll_{q,k} n^{3k/2}\,\beta_{q,k}^{m/2}.
+\]
+Since $\beta_{q,k} = 1 - (1 - q^{-1})^{k-1} \ge q^{-1}$, we have $g_{q,k} = -\log_q \beta_{q,k} \le 1$ (with equality $g_{q,2} = 1$ for every $q$), so $\beta_{q,k}^{m/2} = q^{-g_{q,k}n + g_{q,k}/2}$ dominates $q^{-n}$, yielding~\eqref{eq:density-transfer}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:macro}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:macro}]
+\emph{Part \textup{(a)}.} We may assume $\ell = N - W$ is sufficiently large in terms of $q,k$, as small $\ell$ is trivial. Set $u := g_{q,k}/(4k) \le 1/8$, and apply Lemma~\ref{lem:vaughan} with cutoffs $U = V = \lfloor u\ell \rfloor$.
+
+\emph{Type I} ($d = \deg b \le 2u\ell$): For fixed $b \in \mathcal{M}_d$ and any $\Phi$ with $\deg_\add \Phi < k$, applying $k-1$ steps of Cauchy--Schwarz / Weyl differencing in $x \in \Fq[T]_{<N-d}$ ($a = T^{N-d}+x$) reduces $\Phi(ab)$ to a constant independent of $x$ (which drops out upon taking $|\cdot|$) and gives
+\[
+  \left|\E_{a \in \mathcal{M}_{N-d}} \psi\bigl(P_k(ab)\bigr)\,e\bigl(\Phi(ab)\bigr)\right|^{2^{k-1}}
+  \le \bias\bigl(\mathcal{T}|_{(b \cdot \Fq[T]_{<N-d})^k}\bigr).
+\]
+Restricting the bilinear matrix $M$ on $\Fq^N \times \Fq^N$ to a codimension-$d$ subspace $b \cdot \Fq[T]_{<N-d}$ decreases $\rank(M)$ by at most $2d$, and restricting the remaining $k-2$ uniform inputs to a codimension-$d$ subspace loses a probability factor $q^{(k-2)d}$. Thus $\bias(\mathcal{T}|_{(b\cdot\Fq[T]_{<N-d})^k}) \le q^{kd}\,\bias(\mathcal{T})$. By Lemma~\ref{lem:tri-bias} (with $m = \ell = N - W$, since $W + \ell = N$) and restriction monotonicity, $\bias(\mathcal{T}) \le \beta_{q,k}^\ell = q^{-g_{q,k}\ell}$. Since $kd \le 2ku\ell = \frac{1}{2}g_{q,k}\ell$, taking the $2^{k-1}$-th root gives a uniform-in-$b$ saving of at least $q^{-(g_{q,k}/2^k)\ell}$. Averaging over $b \in \mathcal{M}_d$ with the Vaughan Type I coefficients $\alpha_b$ incurs only $\E_{b \in \mathcal{M}_d} |\alpha_b| \le N$ (for $\Lambda$) or $\E_{b \in \mathcal{M}_d} |\alpha_b| \le \E_{b \in \mathcal{M}_d} \tau(b) = d + 1$ (for $\mu$, by Lemma~\ref{lem:divisor}), avoiding any $q^{o(N)}$ loss when $\ell = o(N)$.
+
+\emph{Type II} ($A + B = N$, $A \ge B \ge \lfloor u\ell \rfloor$): Let $S := \E_{a \in \mathcal{M}_A,\, b \in \mathcal{M}_B} \alpha_a \beta_b \psi(P_k(ab))\,e(\Phi(ab))$ with $|\alpha_a|, |\beta_b| \le 1$ and $\deg_\add \Phi < k$. Put $\mathcal{T}_b(\mathbf{h}) := \mathcal{T}(h_1 b, \dots, h_k b)$ for $\mathbf{h} = (h_1,\dots,h_k) \in (\Fq[T]_{<A})^k$. Applying Cauchy--Schwarz in $a$, Jensen's inequality (raising to the $2^{k-1}$-th power), and the Type I Weyl inequality above to $a \mapsto \psi(P_k(ab) - P_k(ab'))\,e(\Phi(ab) - \Phi(ab'))$ yields
+\[
+  |S|^{2^k}
+  \le \E_{b, b' \in \mathcal{M}_B} \bias\bigl(\mathcal{T}_b - \mathcal{T}_{b'}\bigr)
+  = \E_{\mathbf{h} \in (\Fq[T]_{<A})^k} \left|\E_{b \in \mathcal{M}_B} \psi\bigl(\mathcal{T}_b(\mathbf{h})\bigr)\right|^2.
+\]
+Since $2^{k-2} \ge 1$ for every $k \ge 2$, raising both sides to the $2^{k-2}$-th power, applying Jensen's inequality, and applying the Type I Weyl inequality in $b \in \mathcal{M}_B$ to the degree-$k$ polynomial $b \mapsto \mathcal{T}_b(\mathbf{h})$ (whose $k$-linear polarization in $(b_1,\dots,b_k) \in (\Fq[T]_{<B})^k$ is $\sum_{\pi \in S_k} \mathcal{T}(h_1 b_{\pi(1)},\dots,h_k b_{\pi(k)})$) yields the $2k$-linear tensor bound
+\begin{equation}\label{eq:type2-2k}
+  \left|\E_{a \in \mathcal{M}_A,\, b \in \mathcal{M}_B} \alpha_a \beta_b \psi\bigl(P_k(ab)\bigr)\,e\bigl(\Phi(ab)\bigr)\right|^{2^{2k-2}}
+  \le \bias(\mathcal{U}),
+\end{equation}
+where $\mathcal{U} : (\Fq[T]_{<A})^k \times (\Fq[T]_{<B})^k \to \Fq$ is the $2k$-linear tensor
+\[
+  \mathcal{U}(\mathbf{a}, \mathbf{b})
+  := \sum_{\pi \in S_k} \mathcal{T}\bigl(a_1 b_{\pi(1)}, \dots, a_k b_{\pi(k)}\bigr).
+\]
+Restrict $\mathcal{U}$ to inputs $\deg a_i < A - s_k$, $\deg b_j < B - s_k$ ($s_k = \binom{k}{2}$). For every $1 \le i < j \le k$, define the shift operator $L_{ij}$ sending $a_i \mapsto T a_i$ and $b_h \mapsto T b_h$ for all $h \ne j$ (leaving $b_j$ and all $a_l$, $l \ne i$, unchanged). Apply the composite permutation filter $\widetilde{\mathcal{U}} := \prod_{1 \le i < j \le k} (L_{ij} - 1)\,\mathcal{U}$.
+\begin{itemize}[leftmargin=2em]
+  \item Each $a_l$ is shifted at most $k - l \le s_k$ times and each $b_h$ at most $s_k$ times across all $L_{ij}$, so every shifted input stays inside $\Fq[T]_{<A}$ and $\Fq[T]_{<B}$, and every shifted product $y_l = a_l b_{\pi(l)}$ has degree $\le (A-s_k-1) + (B-s_k-1) + 2s_k = N - 2 < N - 1$. Extending each $y_l$ by zero outside $[0,N-1]$ in $\sum_{r \in \Z}$, the condition $\deg(T y_l) \le N - 1$ ensures $(T y_l)_s = (y_l)_{s-1}$ for all $s \in \Z$, so simultaneous multiplication $(y_1,\dots,y_k) \mapsto (Ty_1,\dots,Ty_k)$ leaves $\mathcal{T}$ \emph{strictly invariant} with zero boundary error.
+  \item If $\pi \in S_k$ is nonidentity, then since $\sum_{i=1}^k (\pi(i) - i) = 0$ and not all terms vanish, $\pi$ has an exceedance $\pi(i) = j > i$. Under $L_{ij}$, \emph{every} product $a_l b_{\pi(l)}$ ($1 \le l \le k$) is multiplied by $T$, so $L_{ij} - 1$ annihilates the $\pi$-summand identically.
+  \item For $\pi = \mathrm{id}$, $L_{ij}$ multiplies $y_i$ by $T^2$, leaves $y_j$ unchanged, and multiplies all other $y_l$ by $T$; dividing out the common translation $T$ shifts $(y_1,\dots,y_k)$ by $e_i - e_j$. Encoding the ordered offset tuples $(0, v_2,\dots,v_k)$ of $\mathcal{T}$ as a Laurent polynomial in $\Fq[z_2^{\pm 1},\dots,z_k^{\pm 1}]$, each filter $L_{ij} - 1$ multiplies it by a nonzero Laurent binomial (a monomial $\ne 1$ minus $1$). Since $\Fq[z_2^{\pm 1},\dots,z_k^{\pm 1}]$ is an integral domain in every characteristic, the surviving kernel $\widetilde{\mathcal{T}}$ is \emph{nonzero}, and every surviving offset tuple has span at most $\widetilde{W} := W + 2s_k$.
+\end{itemize}
+Set $n := \lfloor u\ell \rfloor - s_k$. Since $u \le 1/8$, we have $n + s_k \le B$ and $2n + 4s_k \le \ell$, so every aligned start $w_j \in [0, W + 2s_k]$ decomposes as $w_j = \alpha_j + \beta_j$ with $0 \le \alpha_j \le A - n - s_k$ and $0 \le \beta_j \le B - n - s_k$. Restricting $a_j = T^{\alpha_j} A_j$ and $b_j = T^{\beta_j} B_j$ ($\deg A_j, \deg B_j < n$), Lemma~\ref{lem:density-transfer} gives $\arank(\widetilde{\mathcal{U}}|_{\text{block}}) \ge g_{q,k} n - O_{q,k}(\log(n+2))$. Since $\widetilde{\mathcal{U}}$ is a signed sum of $2^{s_k}$ linear restrictions of $\mathcal{U}$, Lovett's subadditivity~\eqref{eq:lovett} and restriction monotonicity yield
+\[
+  \arank(\mathcal{U}) \ge 2^{-s_k} \arank(\widetilde{\mathcal{U}}|_{\text{block}})
+  \ge 2^{-s_k} g_{q,k} u \ell - O_{q,k}(\log(N+2)).
+\]
+Substituting into~\eqref{eq:type2-2k} gives a Type II saving of $q^{-\frac{g_{q,k} u}{2^{s_k + 2k - 2}}\ell}$ up to $(N+1)^{O_k(1)}$.
+
+Finally, to handle the Type II Vaughan coefficients without $q^{o(N)}$ losses when $\ell = o(N)$, recall from Section~\ref{sec:prelim} that for $\Lambda$ the grouping $\mu_{>V} * (\Lambda_{>U} * \ind)$ has $|\mu_{>V}(a)| \le 1$ and $0 \le (\Lambda_{>U} * \ind)(b) \le (\Lambda * \ind)(b) = \deg b \le N$. For $\mu$, only one grouped Type II coefficient is divisor-bounded by $\tau$; truncating it at $q^{c_{q,k}\ell}$ (with $c_{q,k} = \frac{1}{4}\frac{g_{q,k} u}{2^{s_k+2k-2}}$) discards normalized $L^1$ mass at most $q^{-c_{q,k}\ell} \E[\tau^2] \ll (N+1)^3 q^{-c_{q,k}\ell}$ by Lemma~\ref{lem:divisor}, while the retained part saves $q^{c_{q,k}\ell} \cdot q^{-4c_{q,k}\ell} = q^{-3c_{q,k}\ell}$. This proves~\eqref{eq:macro-bound}.
+
+To see that the scale $\ell = N - W$ is sharp, observe that a single shape of span $W = N - \ell$ depends on at most $k\ell$ digits, so its inverse phase has Fourier $\ell^1$-norm at most $q^{k\ell/2}$. Expanding it against $\sum_{\MN} \Lambda = q^N$ produces an additive linear twist with prime correlation at least $q^{N - k\ell/2}$.
+
+\emph{Part \textup{(b)}.} Choose a small constant $c = c_q \in (0, 1/4)$. For $\ell = N - r \ge cN$,~\eqref{eq:macro-bound} applies. For $1 \le \ell < cN$, we have $2\ell < N$, so $Q_r(F) = \sum_{i=0}^{\ell-1} a_i a_{i+r}$ is the dot product of the bottom $\ell$ digits ($F \bmod T^\ell$) and the top $\ell$ free digits (the $\infty$-jet of level $\ell$). On units $(F, T) = 1$, the bottom vector has $a_0 \ne 0$, so averaging $\psi(Q_r(F))$ over the top $\ell$ free digits gives zero identically. Thus the principal character of the mixed Hayes class group (modulus $T^\ell$ and $\infty$-level $\ell$, of size $< q^{2\ell}$) has Fourier coefficient zero, while the Fourier $\ell^1$-norm of $\psi(Q_r)$ on that group is at most $q^\ell$ by Cauchy--Schwarz. By the Riemann Hypothesis for Hayes $L$-functions~\cite[Lemma~3.1]{KMT20}, each nonprincipal character contributes at most $(2\ell) q^{N/2}$ to $\Lambda$ (and $T^N$ contributes $1$), giving $|\sum_{\MN}\Lambda \psi(Q_r)| \le 1 + 2\ell q^{N/2 + \ell}$. For $\mu$, the reciprocal of each nonprincipal Hayes $L$-function of degree $\le 2\ell$ has $u^N$-coefficient bounded by $q^{N/2}\binom{N+2\ell}{2\ell}$. Among nonunits with $\mu(F) \ne 0$, only $F = T G$ ($G \in \mathcal{M}_{N-1}$, $(G,T)=1$) contributes: when $\ell = 1$, $Q_{N-1}(TG) = 0$ and $\sum_{(G,T)=1}\mu(G) = -(q-1)$ (the $u^{N-1}$-coefficient of $(1-qu)/(1-u)$); when $\ell \ge 2$, $Q_r(TG) = \sum_{j=0}^{\ell-2} g_j g_{j+r}$ again has zero principal Hayes mean on $(G,T)=1$ and the same nonprincipal bound at degree $N-1$. Taking $c_q > 0$ small enough that $q^{c_q}\binom{N+2c_q N}{2c_q N} \ll q^{(1/2 - 2\varepsilon_q)N}$ proves~\eqref{eq:all-stride}.
+
+\emph{Part \textup{(c)}.} For fixed $W = O(1)$, no permutation filter is needed. Let $w_1,\dots,w_k \in [0, W]$ be the aligned starts of $\mathcal{T}$ from Lemma~\ref{lem:tri-bias}, and set $\alpha_i := w_{i+1}$ for $0 \le i < k$ and macro-stride $M := n + W + 1$. Place $A_i$ on $[iM + \alpha_i,\; iM + \alpha_i + n - 1]$ and $B_j$ on $[(k-1-j)M,\; (k-1-j)M + n - 1]$ ($0 \le i,j < k$). Then for $\pi = \mathrm{id}$, every product $A_i B_i$ is aligned at $(k-1)M + w_{i+1}$, whereas for any nonidentity $\pi \in S_k$, the integers $i - \pi(i)$ sum to $0$ and are not all zero, so there exist $i_1, i_2$ with $(i_1 - \pi(i_1)) - (i_2 - \pi(i_2)) \ge 2$. Since $\alpha_{i_1}, \alpha_{i_2} \in [0, W]$, the resulting product supports $A_{i_1}B_{\pi(i_1)}$ and $A_{i_2}B_{\pi(i_2)}$ are separated by at least $2M - (2n-2) - W = W + 4 > W$, so all $\pi \ne \mathrm{id}$ vanish identically! Fitting $k n + O_{k,W}(1) \le B$ gives $n = B/k - O_{k,W}(1)$. With symmetric Vaughan cutoffs $u N$, Type I saves $(g_{q,k} - 2ku)/2^{k-1}$ and Type II (via Lemma~\ref{lem:density-transfer} and~\eqref{eq:type2-2k}) saves $g_{q,k} u / (k\,2^{2k-2})$. Equating the two yields~\eqref{eq:dstar}.
+\end{proof}
+
+%======================================================================
+\section{Missing-Digit Equidistribution}\label{sec:missing}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:missing}. Let $A = \Fq \setminus \{d_0\}$ ($|A| = q-1$) and $\rho := (q-1)/q = 1 - 1/q$.
+
+\begin{proposition}[Selberg-style squared truncated digit majorant]\label{prop:squared-majorant}
+Let $b : \MN(\Fq) \to \C$ satisfy $|b(F)| \le N$ and $\|\widehat{b}\|_\infty \le q^{-\delta N + o(N)}$ for some $\delta > 0$. If
+\begin{equation}\label{eq:squared-test}
+  \delta \log q > 2\ent(1/q) + \log(1 - 1/q),
+  \qquad \ent(t) := -t\log t - (1-t)\log(1-t),
+\end{equation}
+then there exists $\eta > 0$ such that
+\[
+  \left|\E_{F \in \MN} b(F)\,\ind_{A^N}(F)\right| \ll \rho^N q^{-\eta N}.
+\]
+\end{proposition}
+
+\begin{proof}
+When $q = 2$,~\eqref{eq:squared-test} reads $\delta > 1$ and $A^N$ is a singleton with $\|\ind_{A^N}\|_{\mathcal{A}} = 1$, so direct Fourier inversion gives $|\E[b\ind_{A^N}]| \le \|\widehat{b}\|_\infty \le 2^{-\delta N + o(N)} = \rho^N 2^{-(\delta - 1)N + o(N)}$. Assume henceforth that $q > 2$.
+
+Define centered one-digit random variables $y_i(a_i) := \frac{1}{q-1}$ if $a_i \in A$ and $y_i(a_i) := -1$ if $a_i = d_0$. Under the uniform measure on $\Fq^N$, the variables $y_0,\dots,y_{N-1}$ are independent with $\E[y_i] = 0$ and $\E[y_i^2] = \frac{1}{q-1}$. Moreover, $y_i(a) = -\frac{1}{q-1}\sum_{\xi \ne 0}\psi(\xi(a-d_0))$ has exact Fourier algebra norm $\|y_i\|_{\mathcal{A}} = 1$.
+
+For an integer $1 \le m \le N/2$, set
+\[
+  K_m(F) := \sum_{\substack{S \subseteq \{0,\dots,N-1\} \\ |S| \le m}} \prod_{i \in S} y_i(a_i), \qquad
+  Z_m := \sum_{j=0}^m \binom{N}{j} (q-1)^{-j}, \qquad
+  P(F) := \left(\frac{K_m(F)}{Z_m}\right)^2.
+\]
+By orthogonality of the products $\prod_{i\in S} y_i$, we have $\E[K_m^2] = Z_m$. On $A^N$, every $y_i = \frac{1}{q-1}$, so $K_m(F) = Z_m$ and $P(F) = 1$. Since $P(F) \ge 0$ everywhere, $P \ge \ind_{A^N}$ pointwise, and
+\begin{align*}
+  \E[P - \ind_{A^N}] &= Z_m^{-1} - \rho^N, \\
+  Z_m &= \left(1 + \frac{1}{q-1}\right)^N \sum_{j=0}^m \binom{N}{j} q^{-j} (1 - q^{-1})^{N-j}
+      = \rho^{-N}\,\Prob\bigl(\mathrm{Bin}(N, 1/q) \le m\bigr).
+\end{align*}
+Fix $0 < \varepsilon < 1/2 - 1/q$ small and take $m = \lfloor (1/q + \varepsilon)N \rfloor \le N/2$. By Chernoff's bound, $\Prob(\mathrm{Bin}(N, 1/q) > m) \le e^{-c_\varepsilon N}$, so
+\[
+  \left|\E\bigl[b(F)(P(F) - \ind_{A^N}(F))\bigr]\right|
+  \le N\,\E[P - \ind_{A^N}] \ll N e^{-c_\varepsilon N} \rho^N.
+\]
+On the other hand, $\|K_m\|_{\mathcal{A}} \le \sum_{j=0}^m \binom{N}{j}$; since $m/N \le 1/2$, the binomial prefix satisfies $\sum_{j=0}^m \binom{N}{j} \le \exp(N\ent(m/N)) \le \exp(N\ent(1/q+\varepsilon))$. By submultiplicativity of $\|\cdot\|_{\mathcal{A}}$,
+\[
+  \|P\|_{\mathcal{A}} \le Z_m^{-2} \left(\sum_{j=0}^m \binom{N}{j}\right)^2
+  \ll \rho^{2N} \exp\bigl(2N\,\ent(1/q + \varepsilon)\bigr).
+\]
+Consequently,
+\[
+  \frac{|\E[b(F)P(F)]|}{\rho^N}
+  \le \frac{\|\widehat{b}\|_\infty \|P\|_{\mathcal{A}}}{\rho^N}
+  \ll \exp\!\Bigl(N\bigl[2\ent(1/q+\varepsilon) + \log(1-1/q) - \delta\log q + o(1)\bigr]\Bigr).
+\]
+Under~\eqref{eq:squared-test}, taking $\varepsilon > 0$ sufficiently small yields exponential decay relative to $\rho^N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:missing}]
+\emph{Part \textup{(a)}.} Observe that
+\[
+  2\ent(1/q) + \log(1-1/q)
+  = \frac{2}{q}\log q + \left(1 - \frac{2}{q}\right)\log\frac{q}{q-1}
+  = \log q - \frac{q-2}{q}\log(q-1).
+\]
+Inserting $\delta = 1/8$ from Theorem~\ref{thm:quad-78} into~\eqref{eq:squared-test} gives the equivalent integer inequality
+\begin{equation}\label{eq:q19-test}
+  q^{7q} < (q-1)^{8(q-2)}.
+\end{equation}
+For $q = 19$, $136\log 18 \approx 393.09 > 391.61 \approx 133\log 19$, so~\eqref{eq:q19-test} holds for $q = 19$ and (by monotonicity of $\frac{q-2}{q}\frac{\log(q-1)}{\log q}$) for every integer $q \ge 19$. Applying Proposition~\ref{prop:squared-majorant} to $b(F) = w(F)\psi(c\,Q(F))$ for every $c \in \Fq^\times$ and combining with Porritt's asymptotic~\eqref{eq:porritt-count} (valid for all $q > 17$) yields equidistribution on $\IN(A)$ for every prime power $q \ge 19$.
+
+\emph{Part \textup{(b)}.} By Bernoulli's inequality $(1 - q^{-1})^{k-1} \ge 1 - (k-1)q^{-1}$, we have $\beta_{q,k} \le (k-1)/q$, so $g_{q,k} \ge g_{q,k}^{\lo} := 1 - \log_q(k-1)$, which increases with $q$. Since $d_*$ in~\eqref{eq:dstar} increases with $g_{q,k}$ while the right-hand side of~\eqref{eq:squared-test} divided by $\log q$, namely $R(q) := 1 - \frac{q-2}{q}\frac{\log(q-1)}{\log q}$, decreases strictly for $q \ge 3$, it suffices to check $d_*(g_{q,k}^{\lo}) > R(q)$ at the two endpoints: at $k = 3, q = 2^{10}$, $d_*(g_{q,3}^{\lo}) \approx 0.002778 > 0.002094 \approx R(2^{10})$; at $k = 4, q = 2^{13}$, $d_*(g_{q,4}^{\lo}) \approx 0.000375 > 0.000258 \approx R(2^{13})$. Hence~\eqref{eq:squared-test} holds for all prime powers $q \ge 2^{10}$ ($k = 3$) and $q \ge 2^{13}$ ($k = 4$). (We remark that an alternative support-split Parseval argument---splitting the Fourier expansion of $\ind_{A^N}$ at Hamming weight $tN$ with $1/q < t < 1/2$, bounding $|\xi| \le tN$ by $\ell^1$ via $t < 1/2$ and $|\xi| > tN$ by Cauchy--Schwarz and Parseval via the monotonicity of $\binom{N}{j}(q-1)^{-j}$ for $j > N/q$---requires $\ent(t) < \min(\delta\log q,\, t\log(q-1))$ for some $t \in (1/q, 1/2)$, which gives only $q \ge 22$ for $\delta = 1/8$, whereas Proposition~\ref{prop:squared-majorant} strictly improves this to $q \ge 19$.)
+
+\emph{Part \textup{(c)}.} Fix a nonempty word $u \in A^w$ ($W := w - 1 \ge 0$) and a nontrivial frequency $\alpha = r_0/m \in \R/\Z \setminus \{0\}$. Set $\rho = (q-1)/q$ and $g(F) := \rho^{-N}\ind_{A^N}(F)\,e(\alpha K_u(F))$. Each one-digit factor $\rho^{-1}\ind_A(a_i)$ has Fourier $\ell^1$-norm $1 + (q-1)\frac{1}{q-1} = 2$, and each window factor $1 + (e(\alpha)-1)\ind_{\{u\}}$ has Fourier $\ell^1$-norm at most $1 + |e(\alpha)-1| \le 3$ (since $\|\ind_{\{u\}}\|_{\mathcal{A}} = 1$). Putting $K := 2(1 + |e(\alpha)-1|) \le 6$, we have $\|g\|_{\mathcal{A}} \ll_{q,w} K^N$.
+
+We use the following discrete-frequency form of Porritt's prime Fourier decomposition~\cite[Lemma~1]{Por17a}: identifying each $\xi = (\xi_0,\dots,\xi_{N-1}) \in \Fq^N$ with $\theta_\xi := \sum_{i=0}^{N-1} \xi_i T^{-i-1} \in T^{-1}\Fq[[T^{-1}]]$ (so $\operatorname{res}_\infty(\theta_\xi F) = \langle \xi, F \rangle$ for $F \in \MN$), Dirichlet approximation in $\Fq((T^{-1}))$ yields a unique reduced fraction $a/h$ ($h$ monic, $r := \deg h \le \lfloor N/2 \rfloor$, $\deg a < r$, $(a,h)=1$) with $|\theta_\xi - a/h| < q^{-r-\lfloor N/2 \rfloor}$. Writing $\widetilde{\beta}$ for the truncation of $\theta_\xi - a/h$ to degrees $\ge -N$, either:
+\begin{enumerate}[label=(\roman*)]
+  \item $\widetilde{\beta} = 0$ and $0 \le r \le \lfloor N/4 \rfloor$, in which case $\xi = \xi(a/h)$ is the exact $N$-digit truncation of $a/h$, and orthogonality of Dirichlet characters modulo $h$ together with Weil's Riemann Hypothesis gives
+  \[
+    \sum_{F \in \MN} \Lambda(F)\,\psi(\langle \xi(a/h), F \rangle)
+    = \psi\bigl(-(a/h)_N\bigr)\frac{\mu(h)}{\varphi(h)} q^N + O\bigl(N q^{3N/4}\bigr);
+  \]
+  \item or else either $r > \lfloor N/4 \rfloor$ (where $|\mu(h)|q^N/\varphi(h) \ll N q^{3N/4}$) or $\widetilde{\beta} \ne 0$ (where $\widetilde{\beta}$ defines a nontrivial character on the $\infty$-jet of level $m \le \lceil N/2 \rceil - r$, so mixed Hayes character expansion of modulus $h$ and $\infty$-level $m$ has zero principal mean and $O(N q^{N/2+(r+m)/2}) = O(N q^{3N/4})$ nonprincipal sum), giving $|\sum_{F \in \MN}\Lambda(F)\psi(\langle \xi, F \rangle)| \ll N q^{3N/4}$ uniformly.
+\end{enumerate}
+
+By Fourier inversion, $\sum_{F \in \MN}\Lambda(F) g(F) = \sum_{\xi \in \Fq^N} \widehat{g}(\xi)\sum_{F \in \MN}\Lambda(F)\psi(\langle \xi, F \rangle)$. The uniform $O(N q^{3N/4})$ error summed over all $\xi \in \Fq^N$ contributes $O(N q^{3N/4}\|g\|_{\mathcal{A}}) \ll_{q,w} N q^{3N/4} K^N = o(q^{(1-\eta)N})$ whenever $q > K^4$ (which holds for all $q > 6^4$).
+
+For the rational main terms in~\textup{(i)} with fixed denominator degree $0 \le r \le \lfloor N/4 \rfloor$, set $L := \max(2r, W) \le N/2 + W$. Since distinct reduced fractions $a/h$ of denominator degree $r$ satisfy $|a_1/h_1 - a_2/h_2| \ge q^{-2r}$, they have pairwise distinct length-$L$ prefixes $\xi_{\mathrm{pre}} \in \Fq^L$. Splitting $F$ into its length-$L$ prefix $x$ and length-$(N-L)$ suffix $y$ and conditioning on the terminal $W$-digit state $v \in A^W$ of $x$, we decompose $g(x,y) = \sum_{v \in A^W} g_{\mathrm{pre}}^{(v)}(x)\,g_{\mathrm{suf}}^{(v)}(y)$, where $g_{\mathrm{pre}}^{(v)}(x)$ incorporates the point indicator $\ind_{(x_{L-W},\dots,x_{L-1}) = v}$ (which has Fourier algebra norm $1$ on $\Fq^W$, so $\|g_{\mathrm{pre}}^{(v)}\|_{\mathcal{A}} \ll_{q,w} K^{2r}$), and $g_{\mathrm{suf}}^{(v)}(y) := \rho^{-(N-L)}\ind_{A^{N-L}}(y)\,e(\alpha K_u^{\mathrm{suf}}(v,y))$. On suffixes, the transfer matrices $M_\xi^A$ restricted to transitions within $A$ (weighted by $|A|^{-1} = (q-1)^{-1}$) satisfy $|\widehat{g_{\mathrm{suf}}^{(v)}}(\xi_{\mathrm{suf}})| \ll_{q,w} \sigma_A^{N-2r}$ uniformly over $v \in A^W$ and $\xi_{\mathrm{suf}} \in \Fq^{N-L}$ for some $\sigma_A < 1$:
+\begin{itemize}[leftmargin=2em]
+  \item If $w \ge 2$: since $|A| = q - 1 \ge 2$ and $u \in A^w$, changing both endpoints of $u$ to different letters in $A$ embeds a nonconstant rectangle witness entirely inside $A$, so the multi-step contraction argument of Lemma~\ref{lem:contraction} holds on $A$.
+  \item If $w = 1$: any nontrivial additive character $\psi(\xi x)$ on $\Fq$ takes each value $q/p$ times; since $q > 6^4$ implies $q - 2 > q/p$, no nontrivial character is constant on $A \setminus \{u\}$, so every single-step allowed-digit Fourier coefficient has modulus strictly less than $1$.
+\end{itemize}
+Summing $\widehat{g}(\xi(a/h)) = \sum_{v \in A^W} \widehat{g_{\mathrm{pre}}^{(v)}}(\xi_{\mathrm{pre}})\, \widehat{g_{\mathrm{suf}}^{(v)}}(\xi_{\mathrm{suf}})$ over the distinct prefixes of all reduced $a/h$ with $\deg h = r$ bounds the degree-$r$ main-term contribution to $q^{-N}\sum_{\MN}\Lambda g$ by
+\[
+  \Bigl(\max_{\deg h = r} \varphi(h)^{-1}\Bigr)
+  \sum_{v \in A^W} \Bigl(\sup_{\xi_{\mathrm{suf}}} \bigl|\widehat{g_{\mathrm{suf}}^{(v)}}(\xi_{\mathrm{suf}})\bigr|\Bigr)
+  \bigl\|g_{\mathrm{pre}}^{(v)}\bigr\|_{\mathcal{A}}
+  \ll_{q,w} N \left(\frac{K^2}{q}\right)^r \sigma_A^{N - 2r}.
+\]
+Since $q > K^4 > K^2$ and $N - 2r \ge N/2$, summing over $0 \le r \le \lfloor N/4 \rfloor$ gives $O_{q,w}(N \sigma_A^{N/2})$. Multiplying back by $\rho^N$ and combining with~\eqref{eq:porritt-count} proves equidistribution on $\IN(A)$. For $\mu$, Bienvenu--L\^e~\cite[Theorem~1]{BL18} directly bounds $|\sum_{\MN}\mu(F)g(F)| \ll_{q,w,\varepsilon} q^{(3/4+\varepsilon)N}\|g\|_{\mathcal{A}} \ll_{q,w,\varepsilon} q^{(3/4+\varepsilon)N} K^N \ll_{q,w} q^{(1-\eta)N}$, saving exponentially relative to $\rho^N$.
+\end{proof}
+
+%======================================================================
+\section{Cross-Characteristic Fourier Dilations for General Multiplicative Functions}\label{sec:mult}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:mult-katai}.
+
+\begin{lemma}[Cross-characteristic dilation nonconstancy]\label{lem:cross-char}
+Let $q = p^a$, $u \in \Fq^w$ be any fixed nonempty word, and let $A, B \in \mathcal{I}_d(\Fq)$ be distinct monic irreducibles of degree $d > w$ with $A(0), B(0) \ne 0$. Set $s := d + w$ and $D(X) := K_u(AX) - K_u(BX)$ for $X \in \mathcal{M}_{N-d}(\Fq)$. Then for every prime $\ell \ne p$, on any interior block of $s$ consecutive free digits of $X$ with all exterior digits prescribed arbitrarily, $D(X) \bmod \ell$ is nonconstant.
+\end{lemma}
+
+\begin{proof}
+Fix a prime $\ell \ne p$ and work over the algebraic closure $\overline{\F}_\ell$. Because $\ell \ne p$, $\overline{\F}_\ell$ contains a primitive $p$-th root of unity $\zeta_p$ and $q = p^a$ is invertible in $\overline{\F}_\ell$. Using the trace pairing $\Tr_{q/p} : \Fq \to \Fp$, additive Fourier inversion on $\Fq^w$ into $\overline{\F}_\ell$ expresses the point indicator $\ind_{\{u\}}$ as
+\[
+  \ind_{\{u\}}(y_0,\dots,y_{w-1})
+  = q^{-w} \sum_{U \in \Fq[T]_{<w}} c(U)\,\zeta_p^{\Tr_{q/p}\!\left(\sum_{t=0}^{w-1} U_t y_t\right)},
+\]
+where \emph{every} Fourier coefficient $c(U) = \zeta_p^{-\Tr_{q/p}(\sum_t U_t u_t)}$ is a nonzero unit in $\overline{\F}_\ell^\times$.
+
+For any $U(T) = \sum_{t=0}^{w-1} U_t T^t$ and any window $[j, j+w-1]$ of $AX$, substituting $(AX)_{j+t} = \sum_{m=0}^d A_m X_{j+t-m}$ yields
+\[
+  \sum_{t=0}^{w-1} U_t (AX)_{j+t}
+  = \sum_r X_r \bigl(T^{j-d} U(T) A^*(T)\bigr)_r,
+\]
+where $A^*(T) := T^d A(1/T)$ is the reciprocal polynomial of $A$. Choose $U(T) := 1 + T^{w-1}$ if $w \ge 2$ and $U(T) := 1$ if $w = 1$. Since $A$ is monic with $A(0) \ne 0$, both endpoints $T^0$ and $T^{s-1}$ of $U(T) A^*(T)$ are nonzero.
+
+Fix any interior block $[r_0, r_0 + s - 1]$ of $s$ consecutive free digits of $X$ with arbitrary fixed exterior digits, and examine the $\overline{\F}_\ell$-Fourier coefficient of $D(X) \bmod \ell$ on $\Fq^s$ at the nonconstant frequency mask $M(T) := T^{r_0} U(T) A^*(T)$:
+\begin{enumerate}[label=(\roman*)]
+  \item No window clipped by the left or right boundary of $[r_0, r_0+s-1]$ can touch both endpoints $r_0$ and $r_0 + s - 1$, so only the unique window alignment $j = r_0 + d$ can contribute to the mask $M(T)$.
+  \item At $j = r_0 + d$ on the $A$-side, $U_1(T) A^*(T) = U(T) A^*(T)$ implies $U_1 = U$ by cancellation in $\Fq[T]$, contributing the single nonzero unit $q^{-w} c(U) \in \overline{\F}_\ell^\times$.
+  \item At $j = r_0 + d$ on the $B$-side, a contribution would require $U'(T) B^*(T) = U(T) A^*(T)$ for some $\deg U' < w$. Because $A, B$ are distinct irreducibles with nonzero constant terms, $A^*$ and $B^*$ are coprime irreducibles of exact degree $d > w - 1 = \deg U$, so $B^* \nmid U$ and no such $U'$ exists.
+\end{enumerate}
+Hence the $\overline{\F}_\ell$-Fourier coefficient of $D(X) \bmod \ell$ at the nontrivial frequency $M(T)$ equals $q^{-w} c(U) \ne 0$, proving that $D(X) \bmod \ell$ is nonconstant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mult-katai}]
+For distinct $A, B \in \mathcal{I}_d(\Fq)$ ($d > w$, $A(0),B(0) \ne 0$), partition the $N - d$ free digits of $X \in \mathcal{M}_{N-d}$ into $\lfloor (N-d)/(2s) \rfloor$ interior blocks of length $s = d+w$ separated by gaps of length $s$. Conditioning on all gap and boundary digits, no window meets two free blocks, so $\E_X e(\alpha D(X))$ factors over the free blocks. Changing the $s$ digits of a single block affects at most $s + d + w - 1 < 2s$ windows of $AX$ and at most $2s$ windows of $BX$, so $D(X)$ varies by at most $4s$ across any block. By Lemma~\ref{lem:cross-char}, on every block $D(X) \bmod \ell$ takes at least two distinct residues (for rational $\alpha$ with prime $\ell \ne p$ dividing its denominator $m$; for irrational $\alpha$, distinct integer values differing by some $1 \le j \le 4s$ suffice). Thus $e(\alpha D(X))$ takes two values separated by at least $\eta_{\alpha,d} := \min_{1 \le j \le 4s} |1 - e(j\alpha)| > 0$ (for rational $\alpha$ of denominator $m$, $\eta_{\alpha,d} \ge |1 - e(1/m)| > 0$ independently of $d$), each with probability $\ge q^{-s}$. Since $|z_1 + z_2| = \sqrt{4 - |z_1 - z_2|^2} \le 2 - \frac{1}{4}|z_1 - z_2|^2$ on the unit circle, each block contracts by at most $1 - c_{\alpha,d} q^{-s}$ with $c_{\alpha,d} := \eta_{\alpha,d}^2 / 4 > 0$, uniformly over all exterior digits. Setting $\epsilon_d := 0$ if there are fewer than two eligible irreducibles of degree $d$, and otherwise multiplying across all $\lfloor (N-d)/(2s) \rfloor$ blocks, yields
+\[
+  \epsilon_d := \max_{\substack{A,B \in \mathcal{I}_d \\ A \ne B,\, A(0)B(0) \ne 0}}
+  \left|\E_{X \in \mathcal{M}_{N-d}} e\bigl(\alpha D(X)\bigr)\right|
+  \le \exp\!\left(-c_{\alpha,d} \left\lfloor \frac{N-d}{2s} \right\rfloor q^{-s}\right).
+\]
+
+Now apply a degree-by-degree K\'atai argument. For an integer $D$ with $w < D \le N/2$, let $\mathcal{P}$ be the set of monic irreducibles $\pi$ with $w < \deg\pi \le D$ (hence $\pi(0) \ne 0$), and put $Z(F) := \sum_{\pi \in \mathcal{P},\, \pi \mid F} 1$ and $S := \sum_{\pi \in \mathcal{P}} q^{-\deg\pi} \sim \log D$. Since $2D \le N$, exact counting of multiples gives $\E_{F\in\MN}[Z] = S$ and $\operatorname{Var}(Z) \le S$. By Cauchy--Schwarz, replacing $1$ by $Z(F)/S$ in $\E_{F\in\MN} \nu(F)e(\alpha K_u(F))$ incurs an error at most $S^{-1/2}$. Replacing $\nu(\pi X)$ by $\nu(\pi)\nu(X)$ fails only when $\pi^2 \mid F$, costing $O(S^{-1}\sum_{\pi \in \mathcal{P}} q^{-2\deg\pi}) = O_q(S^{-1})$. Grouping the remaining sum by $d = \deg\pi$, applying Cauchy--Schwarz in $X \in \mathcal{M}_{N-d}$, and letting $I_d := |\mathcal{I}_d \cap \mathcal{P}| \le q^d/d$, we obtain
+\[
+  \left|\E_{F \in \MN} \nu(F)e\bigl(\alpha K_u(F)\bigr)\right|
+  \le S^{-1/2} + O_q(S^{-1}) + S^{-1}\sum_{d=w+1}^D q^{-d}\bigl(I_d + I_d^2 \epsilon_d\bigr)^{1/2}.
+\]
+The diagonal sum satisfies $\sum_d q^{-d} I_d^{1/2} \le \sum_d q^{-d/2} = O_q(1)$. For fixed $D$, each $c_{\alpha,d} > 0$ is fixed, so $\epsilon_d \to 0$ as $N \to \infty$; letting $N \to \infty$ and then $D \to \infty$ proves~\eqref{eq:mult-katai}. For fixed rational $\alpha$ of denominator $m$, $c_{\alpha,d} \ge c_m > 0$ is uniform in $d$; choosing $D := \lfloor (\log_q N)/4 \rfloor$ ensures $q^s \ll_{q,w} N^{1/4}$, so $\epsilon_d \ll \exp(-c N^{2/3})$ and the entire bound is $O_{q,u,\alpha}(S^{-1/2}) = O_{q,u,\alpha}((\log\log N)^{-1/2})$.
+
+Finally, for a general table $\phi : \Fq^{W+1} \to \R/\Z$ whose de Bruijn loop group $\Gamma_\phi$ admits a surjective quotient $\pi_\ell : \Gamma_\phi \twoheadrightarrow \Z/\ell\Z$ ($\ell \ne p$), set $\phi_0 := \phi - c$, choose a directed path from $0^W$ to each vertex $v \in \Fq^W$ with path sum $\beta(v)$ ($\beta(0^W) = 0$), and form the coboundary-shifted table $\widetilde{\phi}(u, x) := \phi_0(u, x) + \beta(u) - \beta(v)$ for each edge $u \xrightarrow{x} v$. Then $\widetilde{\phi}(0^{W+1}) = 0$, every edge value lies in $\Gamma_\phi$ (by adjoining a return path from $v$ to $0^W$), and $P(F) - (N-W)c = \sum_{i=0}^{N-1-W}\widetilde{\phi}(a_i,\dots,a_{i+W}) + B_{\mathrm{end}}(F)$ where $B_{\mathrm{end}}$ depends only on the first $W$ and last $W$ digits of $F$. Reduce $\widetilde{\phi}$ via $\pi_\ell : \Gamma_\phi \to \Z/\ell\Z \hookrightarrow \overline{\F}_\ell$ and expand in additive characters $\zeta_p^{\Tr_{q/p}(\sum_{t=0}^W U_t y_t)}$. Normalize each nonzero mask $U(T) = T^k \overline{U}(T)$ by translating its first occupied site to $0$ (so $\overline{U}(0) \ne 0$ and $\deg \overline{U} \le W$) and sum coefficients over each translation class: $C(\overline{U}) := \sum_{k=0}^{W - \deg \overline{U}} c(T^k \overline{U})$. If $C(\overline{U}) = 0$ for every nonzero normalized mask $\overline{U}$, telescoping leaves $\pi_\ell \circ \widetilde{\phi}$ equal to a constant $c_0$ plus a vertex coboundary; evaluating on the self-loop $0^{W+1}$ forces $c_0 = \pi_\ell(\widetilde{\phi}(0^{W+1})) = 0$, so every de Bruijn loop sum of $\pi_\ell \circ \widetilde{\phi}$ vanishes, contradicting surjectivity of $\pi_\ell$. Pick a surviving normalized mask $\overline{U}$ of maximal span $h := \deg \overline{U} \in [0, W]$ with $C(\overline{U}) \ne 0$, take $d > W$, set $s := d + h + 1$, and use interior blocks $[r_0, r_0+s-1]$ of $X \in \mathcal{M}_{N-d}$ at distance $> W + d$ from both ends (so $B_{\mathrm{end}}(AX) - B_{\mathrm{end}}(BX)$ is unaffected by the block). By maximality of $h$, only span-$h$ masks can span the full length $s$ at the $\overline{\F}_\ell$-frequency $T^{r_0}\overline{U}(T)A^*(T)$; on the $A$-side the translates $T^k\overline{U}$ sum to $C(\overline{U}) \ne 0$, while on the $B$-side coprimality of $A^*, B^*$ with $\deg B^* = d > W \ge h$ eliminates every match, proving nonconstancy of $\pi_\ell(D_\phi(X))$ on every such block. For each fixed $d > W$, changing one block (with exterior digits affecting its windows also drawn from a finite set) yields only finitely many original circle-valued differences in $\R/\Z$, and every pair with distinct $\pi_\ell$-images is nonzero in $\R/\Z$; taking their minimum circle separation $\eta_{\phi,d} > 0$ supplies uniform per-block contraction for each fixed $d$, and the identical K\'atai argument completes the proof.
+\end{proof}
+
+%======================================================================
+\section{Sharp Obstructions and Computational Verification}\label{sec:obstructions}
+%======================================================================
+
+We record two sharp obstructions illustrating the necessity of the techniques in Sections~\ref{sec:grand-slam} and~\ref{sec:quad}, together with a summary of the reproducible computational checks packaged alongside this paper.
+
+\begin{proposition}[Fourier $\ell^1$ obstruction for binary ``$11$'' modulo $3$]\label{prop:l1-obstruction}
+Over $\Ft[T]$, let $K_{11}(F)$ count overlapping occurrences of ``$11$'' in the $N$ free digits. There exists an absolute constant $\varepsilon > 0$ such that
+\begin{equation}\label{eq:l1-obstruction}
+  \left(\frac{\sqrt{7} + 3\sqrt{3}}{4}\right)^{\lfloor N/3 \rfloor}
+  \le \bigl\|e(K_{11}/3)\bigr\|_{\mathcal{A}}
+  \ll (\sqrt{2} - \varepsilon)^N.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For the lower bound, restrict to strings with every third bit set to $0$. Restriction cannot increase $\|\cdot\|_{\mathcal{A}}$, and the remaining $\lfloor N/3 \rfloor$ independent two-bit blocks each have exact Fourier $\ell^1$-norm $\frac{1}{4}(|3+\zeta_3| + 3|\zeta_3-1|) = \frac{\sqrt{7} + 3\sqrt{3}}{4} > 2^{3/4}$.
+
+For the upper bound, let $z = e(1/3)$, $A = 2M_+ = \bigl(\begin{smallmatrix}1&1\\1&z\end{smallmatrix}\bigr)$, $B = 2M_- = \bigl(\begin{smallmatrix}1&-1\\1&-z\end{smallmatrix}\bigr)$, and $J = \bigl(\begin{smallmatrix}0&1+z\\1+\bar{z}&0\end{smallmatrix}\bigr)$. By Lemma~\ref{lem:unitarity}, $\sum_{\sigma \in \{+,-\}} M_\sigma^* M_\sigma = I_2$, so for any unit vector $v \in \C^2$, $\sum_{\sigma_1,\sigma_2,\sigma_3} \|M_{\sigma_1}M_{\sigma_2}M_{\sigma_3} v\|_2 \le \sqrt{8}$ by Cauchy--Schwarz. Equality would require equal splitting at every node of the binary tree of depth $3$, which forces $vv^*$ to be Hilbert--Schmidt orthogonal to the four Hermitian matrices $J$, $A^*JA$, $(A^2)^* J A^2$, and $(AB)^* J (AB)$. Parametrizing Hermitian $H$ by $(H_{00}, H_{11}, a, b) \in \R^4$ with $H_{01} = a + bz$, the linear functionals $\Tr(HK)$ have integer rows
+\[
+  (0,0,1,1), \quad (1,-2,-1,-1), \quad (-2,1,5,-4), \quad (-2,1,-5,4),
+\]
+whose determinant is $-54 \ne 0$. Hence no nonzero $vv^*$ achieves equality. By compactness of the unit sphere in $\C^2$, every three-step product strictly contracts relative to $\sqrt{8}$, and iteration gives the upper bound in~\eqref{eq:l1-obstruction}.
+\end{proof}
+
+Because the lower bound in~\eqref{eq:l1-obstruction} grows faster than $2^{N/4}$ (and $\|e(H/3)\|_{\mathcal{A}} = ((1+\sqrt{3})/2)^N$ likewise has base $> 2^{1/4}$), combining Porritt's $O(2^{3N/4})$ prime Fourier error with the triangle inequality cannot prove Corollary~\ref{cor:single-word} for binary $H \bmod 3$ or $K_{11} \bmod 3$; this is why the four-corner differencing of Proposition~\ref{prop:type2-local} is essential. Likewise, in Section~\ref{sec:quad}, the rank lower bound $q^{-\frac{1}{2}\rank} \ge q^{-A/2}$ at $A = B = N/2$ shows that any termwise rank-majorant Type II estimate (bounding each inner Gauss sum solely by its rank $q^{-\frac{1}{2}\rank}$) cannot exceed the saving $A/4 = N/8$ of Theorem~\ref{thm:quad-78}.
+
+\subsection*{Reproducible verification suite}
+An accompanying standalone Python script \texttt{verify\_paper\_D.py} (using only the Python standard library) verifies every finite identity, matrix rank, determinant, and numerical certificate used in this paper, including:
+\begin{enumerate}[label=(\arabic*)]
+  \item Transfer-matrix unitarity~\eqref{eq:unitarity} and multi-step contraction~\eqref{eq:contraction} for binary ``$111$'' $\bmod 3$ (confirming single-step row-sum norm $= 1$ and exact $5$-step maximum squared entry $43/1024$), ternary ``$21$'' $\bmod 2$ (exact $3$-step value $49/729$), and ternary ``$0$'' $\bmod 2, 3$;
+  \item The $2W+1$-site witness~\eqref{eq:witness} on all $14$ binary words of lengths $1,2,3$ and all $12$ ternary words of lengths $1,2$, plus the coboundary $K_{01}-K_{10} = a_{N-1}-a_0$;
+  \item Exact four-corner truncation~\eqref{eq:high-block} and affine-twist cancellation over $\Ft$, $\F_3$, and $\F_4$, plus the maximum normalized Walsh coefficient magnitude $D_* := \max_{\xi} |\widehat{e(\alpha P_{\mathrm{blk}})}(\xi)|$ over the $64$-state zero-guard two-site block (yielding $D_* = 25/64$ for $H$ and $19/64$ for ``$11$'' at $\alpha = 1/3$);
+  \item Odd-characteristic symmetric Toeplitz polarization, zero-gap reciprocal products, and AP codimension $\ge d_0 - 1$ over $\Ft, \F_3, \F_5$, together with characteristic-$2$ half-Hankel ranks on all $4{,}094$ alternating Toeplitz symbols of sizes $2 \le A \le 12$;
+  \item Multi-span polynomial-product permutation filters $\prod_{i<j}(L_{ij}-1)$ and lower-triangular rank moments over $\Ft$ and $\F_3$;
+  \item The missing-digit squared-majorant integer threshold~\eqref{eq:q19-test} ($q \ge 19$), finite exactness of $P = (K_m/Z_m)^2$, the cross-characteristic dilation histograms over $\Ft$ and $\F_4$, and the determinant $-54$ in Proposition~\ref{prop:l1-obstruction}.
+\end{enumerate}
+
+%======================================================================
+\begin{thebibliography}{99}
+%======================================================================
+
+\bibitem{BL18}
+P.-Y.~Bienvenu and T.~H.~L\^e,
+\emph{Linear and quadratic uniformity of the M\"obius function over $\mathbb{F}_q[t]$},
+Mathematika \textbf{65} (2019), no.~3, 505--529; arXiv:1711.05358.
+
+\bibitem{Che26}
+K.~Cheng,
+\emph{Banded quadratic digit functions along irreducible polynomials over finite fields},
+preprint (2026), arXiv:2605.25877.
+
+\bibitem{Gor18}
+O.~Gorodetsky,
+\emph{Mean values of arithmetic functions in short intervals and in arithmetic progressions in the large-degree limit},
+Mathematika \textbf{66} (2020), no.~2, 373--394; arXiv:1810.00483.
+
+\bibitem{Ha16}
+J.~Ha,
+\emph{Irreducible polynomials with several prescribed coefficients},
+Finite Fields Appl.\ \textbf{40} (2016), 10--25; arXiv:1601.06867.
+
+\bibitem{KMT20}
+O.~Klurman, A.~P.~Mangerel, and J.~Ter\"av\"ainen,
+\emph{Correlations of multiplicative functions in function fields},
+preprint (2020), arXiv:2009.13497.
+
+\bibitem{Lov19}
+S.~Lovett,
+\emph{The analytic rank of tensors and its applications},
+Discrete Anal.\ (2019), Paper No.~7, 10 pp.; arXiv:1806.09179.
+
+\bibitem{MR10}
+C.~Mauduit and J.~Rivat,
+\emph{Sur un probl\`eme de Gelfond: la somme des chiffres des nombres premiers},
+Ann.\ of Math.\ (2) \textbf{171} (2010), no.~3, 1591--1646.
+
+\bibitem{MR15}
+C.~Mauduit and J.~Rivat,
+\emph{Prime numbers along Rudin--Shapiro sequences},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{17} (2015), no.~10, 2595--2642.
+
+\bibitem{Mei25}
+T.~Meilin,
+\emph{Orthogonality of non-pretentious functions to polynomials over function fields},
+preprint (2025), arXiv:2509.12755.
+
+\bibitem{Mer24}
+L.~M\'erai,
+\emph{Rudin--Shapiro function along irreducible polynomials over finite fields},
+preprint (2024), arXiv:2411.19012.
+
+\bibitem{Por17a}
+S.~Porritt,
+\emph{Irreducible polynomials over a finite field with restricted coefficients},
+Canad.\ Math.\ Bull.\ \textbf{61} (2018), no.~4, 796--804; arXiv:1711.06243.
+
+\bibitem{Por17b}
+S.~Porritt,
+\emph{A note on exponential--M\"obius sums over $\mathbb{F}_q[t]$},
+preprint (2017), arXiv:1711.08729.
+
+\bibitem{Swa17}
+C.~Swaenepoel,
+\emph{Prescribing digits in finite fields},
+J.\ Number Theory \textbf{189} (2018), 97--114; arXiv:1703.02854.
+
+\bibitem{TW16}
+A.~Tuxanidy and Q.~Wang,
+\emph{Irreducible polynomials with prescribed sums of coefficients},
+preprint (2016), arXiv:1605.00351.
+
+\end{thebibliography}
+
+\end{document}
